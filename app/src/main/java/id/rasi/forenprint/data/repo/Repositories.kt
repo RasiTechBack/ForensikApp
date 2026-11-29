@@ -54,13 +54,35 @@ class AuditRepository(private val auditDao: AuditDao) {
 
 class SettingsRepository(context: Context) {
     private val prefs: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
-    fun isAiEnabled(): Boolean = prefs.getBoolean(KEY_AI, false)
+
+    /** Seed proxy URL / AI toggle from BuildConfig once — never stores API keys. */
+    fun applyBuildDefaultsIfNeeded() {
+        if (!prefs.contains(KEY_SEEDED)) {
+            val proxy = id.rasi.forenprint.BuildConfig.AI_PROXY_BASE_URL
+            if (proxy.isNotBlank() && proxyBaseUrl().isBlank()) {
+                setProxyBaseUrl(proxy)
+            }
+            if (!prefs.contains(KEY_AI)) {
+                setAiEnabled(id.rasi.forenprint.BuildConfig.AI_ENABLED_DEFAULT)
+            }
+            prefs.edit().putBoolean(KEY_SEEDED, true).apply()
+        } else if (proxyBaseUrl().isBlank()) {
+            val proxy = id.rasi.forenprint.BuildConfig.AI_PROXY_BASE_URL
+            if (proxy.isNotBlank()) setProxyBaseUrl(proxy)
+        }
+    }
+
+    fun isAiEnabled(): Boolean = prefs.getBoolean(KEY_AI, id.rasi.forenprint.BuildConfig.AI_ENABLED_DEFAULT)
     fun setAiEnabled(enabled: Boolean) = prefs.edit().putBoolean(KEY_AI, enabled).apply()
-    fun proxyBaseUrl(): String = prefs.getString(KEY_PROXY, "") ?: ""
+    fun proxyBaseUrl(): String {
+        val stored = prefs.getString(KEY_PROXY, "") ?: ""
+        return stored.ifBlank { id.rasi.forenprint.BuildConfig.AI_PROXY_BASE_URL }
+    }
     fun setProxyBaseUrl(url: String) = prefs.edit().putString(KEY_PROXY, url).apply()
     companion object {
         private const val KEY_AI = "ai_enabled"
         private const val KEY_PROXY = "ai_proxy_base_url_dev_only"
+        private const val KEY_SEEDED = "ai_defaults_seeded_v1"
     }
 }
 

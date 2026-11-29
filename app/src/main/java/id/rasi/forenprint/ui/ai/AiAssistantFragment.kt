@@ -73,22 +73,28 @@ class AiAssistantFragment : Fragment() {
             "limitationsPreset" to "edu_prototype"
         )
         viewLifecycleOwner.lifecycleScope.launch {
-            if (forceLocal) appContainer().settingsRepository.setAiEnabled(false)
-            when (val result = appContainer().aiSummaryRepository.summarize(task, "id", facts)) {
-                is EngineResult.Ok -> {
-                    lastOutput = buildString {
-                        appendLine(result.value.summary)
-                        appendLine()
-                        appendLine("Observasi: " + result.value.observations.joinToString())
-                        appendLine("Batasan: " + result.value.limitations.joinToString())
-                        appendLine("Saran: " + result.value.suggestions.joinToString())
-                        if (result.value.fromLocalFallback) appendLine("(template lokal)")
+            val settings = appContainer().settingsRepository
+            val wasEnabled = settings.isAiEnabled()
+            if (forceLocal) settings.setAiEnabled(false)
+            try {
+                when (val result = appContainer().aiSummaryRepository.summarize(task, "id", facts)) {
+                    is EngineResult.Ok -> {
+                        lastOutput = buildString {
+                            appendLine(result.value.summary)
+                            appendLine()
+                            appendLine("Observasi: " + result.value.observations.joinToString())
+                            appendLine("Batasan: " + result.value.limitations.joinToString())
+                            appendLine("Saran: " + result.value.suggestions.joinToString())
+                            if (result.value.fromLocalFallback) appendLine("(template lokal)")
+                        }
+                        binding.txtAiOutput.text = lastOutput
                     }
-                    binding.txtAiOutput.text = lastOutput
+                    is EngineResult.Err -> {
+                        Toast.makeText(requireContext(), R.string.ai_error_friendly, Toast.LENGTH_SHORT).show()
+                    }
                 }
-                is EngineResult.Err -> {
-                    Toast.makeText(requireContext(), R.string.ai_error_friendly, Toast.LENGTH_SHORT).show()
-                }
+            } finally {
+                if (forceLocal) settings.setAiEnabled(wasEnabled)
             }
         }
     }

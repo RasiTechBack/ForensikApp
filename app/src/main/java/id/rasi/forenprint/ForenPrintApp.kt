@@ -10,5 +10,6 @@ class ForenPrintApp : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        container.settingsRepository.applyBuildDefaultsIfNeeded()
     }
 }

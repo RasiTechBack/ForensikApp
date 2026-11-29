@@ -43,14 +43,15 @@ Install APK debug ke perangkat/emulator, lalu buka ForenPrint.
 
 ```bash
 cd backend
-cp .env.example .env   # isi secret hanya di server
+cp .env.example .env   # isi DEEPSEEK_API_KEY hanya di server (.env di-gitignore)
 npm install
 npm test
 npm run build && npm start
 ```
 
-- Secret **hanya** di environment server — tidak di APK/assets/Git.
-- Client memanggil proxy HTTPS aplikasi (`/v1/summary`), bukan endpoint provider di UI.
+- Secret **hanya** di `backend/.env` / secret manager — **tidak** di APK, assets, Gradle, atau Git.
+- Build **debug** mengarah ke proxy lokal `http://10.0.2.2:8080` (emulator) dan mengaktifkan Asisten AI tanpa field API key di UI.
+- Client memanggil proxy aplikasi (`/v1/summary`), bukan endpoint provider di UI.
 - Tanpa key / AI off → fallback template lokal.
 
 Lihat `backend/.env.example` dan `config` di kit aset untuk placeholder.

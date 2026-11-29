@@ -15,8 +15,10 @@ android {
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Proxy URL only — never embed DeepSeek API keys in the APK.
         buildConfigField("String", "AI_PROXY_BASE_URL", "\"\"")
         buildConfigField("boolean", "AI_FEATURE_COMPILED", "false")
+        buildConfigField("boolean", "AI_ENABLED_DEFAULT", "false")
     }
 
     buildTypes {
@@ -30,6 +32,10 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            // Emulator loopback to host machine running backend/
+            buildConfigField("String", "AI_PROXY_BASE_URL", "\"http://10.0.2.2:8080\"")
+            buildConfigField("boolean", "AI_FEATURE_COMPILED", "true")
+            buildConfigField("boolean", "AI_ENABLED_DEFAULT", "true")
         }
     }
 

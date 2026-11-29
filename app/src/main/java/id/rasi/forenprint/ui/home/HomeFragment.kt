@@ -42,11 +42,14 @@ class HomeFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             DemoSeeder.ensureSyntheticSamples(c, requireContext())
             val summary = c.sampleRepository.homeSummary(c.comparisonRepository.count(), c.reportRepository.count())
-            binding.txtSummarySamples.text = getString(R.string.home_summary_samples, summary.samples)
-            binding.txtSummaryInspections.text = getString(R.string.home_summary_inspections, summary.inspections)
+            // Bind real Room counts only — never hardcode mockup stats.
+            binding.txtSummarySamples.text = summary.samples.toString()
+            binding.txtSummaryInspections.text = summary.inspections.toString()
+            binding.txtSummaryReports.text = summary.reports.toString()
             binding.txtSummaryComparisons.text = getString(R.string.home_summary_comparisons, summary.comparisons)
-            binding.txtSummaryReports.text = getString(R.string.home_summary_reports, summary.reports)
             binding.txtEmptyHint.visibility = if (summary.samples == 0) View.VISIBLE else View.GONE
+            // Hide proportion/percentage stats until real data exists (no fake %).
+            binding.txtStatsHint.visibility = if (summary.samples == 0) View.VISIBLE else View.GONE
             binding.txtStatusAi.setText(
                 if (c.settingsRepository.isAiEnabled()) R.string.home_status_ai_on else R.string.home_status_ai_off
             )

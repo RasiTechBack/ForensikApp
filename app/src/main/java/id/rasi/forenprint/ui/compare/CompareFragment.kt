@@ -9,8 +9,10 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import id.rasi.forenprint.R
 import id.rasi.forenprint.data.db.SampleEntity
+import id.rasi.forenprint.data.model.ComparisonState
 import id.rasi.forenprint.data.model.EngineResult
 import id.rasi.forenprint.databinding.FragmentCompareBinding
 import id.rasi.forenprint.util.appContainer
@@ -31,6 +33,14 @@ class CompareFragment : Fragment() {
         binding.btnPickA.setOnClickListener { pick(true) }
         binding.btnPickB.setOnClickListener { pick(false) }
         binding.btnRunCompare.setOnClickListener { runCompare() }
+        binding.btnOverlay.setOnClickListener {
+            Toast.makeText(requireContext(), R.string.compare_visual_only, Toast.LENGTH_SHORT).show()
+        }
+        binding.btnMakeReport.setOnClickListener {
+            findNavController().navigate(R.id.reportsFragment)
+        }
+        binding.txtRowConclusion.setText(R.string.compare_inconclusive_label)
+        binding.txtStatusBanner.setText(R.string.compare_status_review)
     }
 
     private fun pick(isA: Boolean) {
@@ -43,25 +53,39 @@ class CompareFragment : Fragment() {
             val labels = samples.map { "${it.id} (${it.fingerPosition})" }.toTypedArray()
             AlertDialog.Builder(requireContext())
                 .setTitle(if (isA) R.string.compare_pick_a else R.string.compare_pick_b)
-                .setItems(labels) { _, which ->
-                    viewLifecycleOwner.lifecycleScope.launch {
-                        val sample = samples[which]
-                        val bytes = appContainer().sampleRepository.readOriginal(sample) ?: return@launch
-                        val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-                        if (isA) {
-                            sampleA = sample
-                            binding.imgA.setImageBitmap(bmp)
-                            binding.btnPickA.text = sample.id
-                        } else {
-                            sampleB = sample
-                            binding.imgB.setImageBitmap(bmp)
-                            binding.btnPickB.text = sample.id
-                        }
-                        val demo = (sampleA?.isSynthetic == true) || (sampleB?.isSynthetic == true)
-                        binding.txtDemoBadge.visibility = if (demo) View.VISIBLE else View.GONE
-                    }
-                }.show()
+                .setItems(labels) { _, which -> applyPick(isA, samples[which]) }
+                .show()
         }
+    }
+
+    private fun applyPick(isA: Boolean, sample: SampleEntity) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val bytes = appContainer().sampleRepository.readOriginal(sample) ?: return@launch
+            val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+            if (isA) {
+                sampleA = sample
+                binding.imgA.setImageBitmap(bmp)
+                binding.btnPickA.text = sample.id
+            } else {
+                sampleB = sample
+                binding.imgB.setImageBitmap(bmp)
+                binding.btnPickB.text = sample.id
+            }
+            val demo = (sampleA?.isSynthetic == true) || (sampleB?.isSynthetic == true)
+            binding.txtDemoBadge.visibility = if (demo) View.VISIBLE else View.GONE
+            updateScaleRow()
+        }
+    }
+
+    private fun updateScaleRow() {
+        val a = sampleA
+        val b = sampleB
+        if (a == null || b == null) {
+            binding.txtRowScale.setText(R.string.compare_scale_unverified)
+            return
+        }
+        val calibrated = a.scaleState.name == "CALIBRATED" && b.scaleState.name == "CALIBRATED"
+        binding.txtRowScale.text = if (calibrated) "CALIBRATED" else getString(R.string.compare_scale_unverified)
     }
 
     private fun runCompare() {
@@ -78,14 +102,34 @@ class CompareFragment : Fragment() {
             val scaleVerified = a.scaleState.name == "CALIBRATED" && b.scaleState.name == "CALIBRATED"
             when (val result = appContainer().comparisonEngine.compare(bytesA, bytesB, scaleVerified, isDemo)) {
                 is EngineResult.Ok -> {
-                    binding.txtCompareResult.text = "${result.value.state}: ${result.value.notes}"
-                    if (result.value.state.name == "INCONCLUSIVE") {
+                    // Never claim identity match — keep visual / INCONCLUSIVE.
+                    val state = result.value.state
+                    val label = when (state) {
+                        ComparisonState.VISUAL_ONLY -> "VISUAL_ONLY"
+                        ComparisonState.INCONCLUSIVE,
+                        ComparisonState.EXPERIMENTAL_SCORE -> getString(R.string.compare_inconclusive_label)
+                    }
+                    binding.txtRowConclusion.text = if (state == ComparisonState.VISUAL_ONLY && scaleVerified) {
+                        "VISUAL_ONLY"
+                    } else {
+                        getString(R.string.compare_inconclusive_label)
+                    }
+                    binding.txtStatusBanner.setText(R.string.compare_status_review)
+                    binding.txtCompareResult.text = "$label: ${result.value.notes}"
+                    if (state != ComparisonState.VISUAL_ONLY || !scaleVerified) {
                         binding.txtCompareResult.append("\n" + getString(R.string.compare_inconclusive))
+                    }
+                    if (isDemo) {
+                        binding.txtCompareResult.append("\n" + getString(R.string.compare_demo_badge))
                     }
                     appContainer().comparisonRepository.save(
                         sampleAId = a.id,
                         sampleBId = b.id,
-                        state = result.value.state,
+                        state = if (state == ComparisonState.EXPERIMENTAL_SCORE && !scaleVerified) {
+                            ComparisonState.INCONCLUSIVE
+                        } else {
+                            state
+                        },
                         notes = binding.edtNotes.text?.toString(),
                         engineVersion = result.value.engineVersion,
                         isDemo = isDemo,

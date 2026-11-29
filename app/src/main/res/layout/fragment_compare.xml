@@ -1,19 +1,330 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/compare_visual_only" android:textSize="14sp" android:textColor="@color/fp_text_secondary" android:paddingBottom="8dp"/>
-        <TextView android:id="@+id/txtDemoBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/compare_demo_badge" android:textColor="@color/fp_warning" android:visibility="gone" android:paddingBottom="8dp"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnPickA" style="@style/Widget.ForenPrint.Button.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/compare_pick_a" android:layout_marginBottom="8dp"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnPickB" style="@style/Widget.ForenPrint.Button.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/compare_pick_b" android:layout_marginBottom="8dp"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="180dp" android:orientation="horizontal">
-            <ImageView android:id="@+id/imgA" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:scaleType="fitCenter" android:background="@color/fp_border" android:contentDescription="@string/capture_slot_a" android:layout_marginEnd="4dp"/>
-            <ImageView android:id="@+id/imgB" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:scaleType="fitCenter" android:background="@color/fp_border" android:contentDescription="@string/capture_slot_b" android:layout_marginStart="4dp"/>
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fp_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="8dp"
+            android:text="@string/compare_visual_only"
+            android:textColor="@color/fp_text_secondary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/txtDemoBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_status_banner"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:text="@string/compare_demo_badge"
+            android:textColor="@color/fp_warning"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPickA"
+                style="@style/Widget.ForenPrint.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="@string/compare_pick_a" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPickB"
+                style="@style/Widget.ForenPrint.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="@string/compare_pick_b" />
         </LinearLayout>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnRunCompare" style="@style/Widget.ForenPrint.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/compare_run" android:layout_marginTop="12dp"/>
-        <TextView android:id="@+id/txtCompareResult" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/compare_empty" android:textSize="14sp" android:textColor="@color/fp_text_primary" android:paddingTop="12dp"/>
-        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/compare_notes" android:layout_marginTop="8dp">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtNotes" android:layout_width="match_parent" android:layout_height="wrap_content" android:minLines="3" android:gravity="top"/>
+
+        <!-- Side-by-side Sampel A / B panels -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_border_box"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/fp_primary_container"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="@string/compare_sample_a"
+                    android:textColor="@color/fp_primary"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/imgA"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/capture_slot_a"
+                    android:padding="8dp"
+                    android:scaleType="fitCenter" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_border_box"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/fp_primary_container"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="@string/compare_sample_b"
+                    android:textColor="@color/fp_primary"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/imgB"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/capture_slot_b"
+                    android:padding="8dp"
+                    android:scaleType="fitCenter" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Status banner: perlu review / INCONCLUSIVE -->
+        <TextView
+            android:id="@+id/txtStatusBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_status_banner_review"
+            android:padding="12dp"
+            android:text="@string/compare_status_review"
+            android:textColor="@color/fp_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtCompareResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:text="@string/compare_empty"
+            android:textColor="@color/fp_text_primary"
+            android:textSize="14sp" />
+
+        <!-- Detail Analisis (factual rows only) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_border_box"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingBottom="8dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_layers"
+                    app:tint="@color/fp_primary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/compare_detail_title"
+                    android:textColor="@color/fp_primary"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/fp_border" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/compare_row_scale"
+                    android:textColor="@color/fp_text_secondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/txtRowScale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/compare_scale_unverified"
+                    android:textColor="@color/fp_warning"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/fp_border" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/compare_row_quality"
+                    android:textColor="@color/fp_text_secondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/txtRowQuality"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/compare_quality_visual"
+                    android:textColor="@color/fp_text_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/fp_border" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="10dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/compare_row_conclusion"
+                    android:textColor="@color/fp_text_secondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/txtRowConclusion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_status_banner"
+                    android:paddingStart="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/compare_inconclusive_label"
+                    android:textColor="@color/fp_warning"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRunCompare"
+            style="@style/Widget.ForenPrint.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/compare_run" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOverlay"
+                style="@style/Widget.ForenPrint.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="@string/compare_overlay"
+                app:icon="@drawable/ic_layers"
+                app:iconGravity="textStart"
+                app:iconTint="@color/fp_primary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMakeReport"
+                style="@style/Widget.ForenPrint.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="@string/compare_make_report"
+                app:icon="@drawable/ic_report"
+                app:iconGravity="textStart"
+                app:iconTint="@color/fp_on_primary" />
+        </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="@string/compare_notes">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:minLines="3" />
         </com.google.android.material.textfield.TextInputLayout>
     </LinearLayout>
 </ScrollView>

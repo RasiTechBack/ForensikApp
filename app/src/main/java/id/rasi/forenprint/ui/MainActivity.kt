@@ -3,7 +3,10 @@ package id.rasi.forenprint.ui
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
@@ -16,11 +19,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Force light theme even if system dark
         delegate.localNightMode = androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
+
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = false
+        window.statusBarColor = ContextCompat.getColor(this, R.color.fp_primary)
 
         val navHost = supportFragmentManager.findFragmentById(R.id.navHost) as NavHostFragment
         val navController = navHost.navController
@@ -33,6 +38,13 @@ class MainActivity : AppCompatActivity() {
         val appBarConfig = AppBarConfiguration(topLevel)
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfig)
         binding.bottomNav.setupWithNavController(navController)
+
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            // Home has its own navy hero; hide the activity toolbar there.
+            val hideToolbar = destination.id == R.id.homeFragment
+            binding.toolbar.visibility = if (hideToolbar) View.GONE else View.VISIBLE
+            supportActionBar?.subtitle = null
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

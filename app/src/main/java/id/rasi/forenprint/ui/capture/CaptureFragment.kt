@@ -33,6 +33,7 @@ class CaptureFragment : Fragment() {
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) startCamera() else {
             binding.txtCaptureStatus.setText(R.string.capture_permission_denied)
+            binding.txtLiveChip.visibility = View.GONE
         }
     }
 
@@ -54,6 +55,9 @@ class CaptureFragment : Fragment() {
         binding.btnSlotB.setOnClickListener { selectSlot("B") }
         binding.btnTake.setOnClickListener { takePhoto() }
         binding.btnImport.setOnClickListener { pickerLauncher.launch(arrayOf("image/*")) }
+        binding.btnFlash.setOnClickListener {
+            Toast.makeText(requireContext(), R.string.capture_flash_stub, Toast.LENGTH_SHORT).show()
+        }
         binding.btnRetake.setOnClickListener { clearPending() }
         binding.btnAccept.setOnClickListener { acceptPending() }
         ensureCameraPermission()
@@ -61,8 +65,20 @@ class CaptureFragment : Fragment() {
 
     private fun selectSlot(slot: String) {
         activeSlot = slot
-        binding.btnSlotA.setBackgroundColor(ContextCompat.getColor(requireContext(), if (slot == "A") R.color.fp_primary else android.R.color.transparent))
-        // keep simple visual via stroke styles already in layout
+        val primary = ContextCompat.getColor(requireContext(), R.color.fp_primary)
+        val onPrimary = ContextCompat.getColor(requireContext(), R.color.fp_on_primary)
+        val transparent = ContextCompat.getColor(requireContext(), android.R.color.transparent)
+        if (slot == "A") {
+            binding.btnSlotA.setBackgroundColor(primary)
+            binding.btnSlotA.setTextColor(onPrimary)
+            binding.btnSlotB.setBackgroundColor(transparent)
+            binding.btnSlotB.setTextColor(primary)
+        } else {
+            binding.btnSlotB.setBackgroundColor(primary)
+            binding.btnSlotB.setTextColor(onPrimary)
+            binding.btnSlotA.setBackgroundColor(transparent)
+            binding.btnSlotA.setTextColor(primary)
+        }
     }
 
     private fun ensureCameraPermission() {
@@ -84,8 +100,16 @@ class CaptureFragment : Fragment() {
                     imageCapture = result.value
                     binding.previewView.visibility = View.VISIBLE
                     binding.imgPreview.visibility = View.GONE
+                    binding.txtLiveChip.visibility = View.VISIBLE
+                    binding.txtFocusChip.setText(R.string.capture_focus_ok)
+                    binding.txtFocusChip.setTextColor(ContextCompat.getColor(requireContext(), R.color.fp_success))
+                    binding.txtLightChip.setText(R.string.capture_light_ok)
+                    binding.txtLightChip.setTextColor(ContextCompat.getColor(requireContext(), R.color.fp_success))
                 }
-                is EngineResult.Err -> binding.txtCaptureStatus.setText(R.string.capture_permission_denied)
+                is EngineResult.Err -> {
+                    binding.txtCaptureStatus.setText(R.string.capture_permission_denied)
+                    binding.txtLiveChip.visibility = View.GONE
+                }
             }
         }
     }
@@ -110,17 +134,37 @@ class CaptureFragment : Fragment() {
         binding.imgPreview.setImageBitmap(bmp)
         binding.imgPreview.visibility = View.VISIBLE
         binding.previewView.visibility = View.GONE
+        binding.txtLiveChip.visibility = View.GONE
         binding.txtCaptureStatus.setText(R.string.capture_status_ready)
         viewLifecycleOwner.lifecycleScope.launch {
             when (val q = appContainer().qualityEvaluator.evaluate(bytes)) {
                 is EngineResult.Ok -> {
-                    binding.txtQuality.text = when (q.value.state) {
-                        QualityState.LOW -> getString(R.string.quality_low) + ": " + q.value.reasons.joinToString()
-                        QualityState.ACCEPTABLE -> getString(R.string.quality_acceptable)
-                        QualityState.UNKNOWN -> getString(R.string.quality_unknown)
+                    val success = ContextCompat.getColor(requireContext(), R.color.fp_success)
+                    val warning = ContextCompat.getColor(requireContext(), R.color.fp_warning)
+                    when (q.value.state) {
+                        QualityState.LOW -> {
+                            binding.txtQuality.setText(R.string.capture_quality_low)
+                            binding.txtQuality.setTextColor(warning)
+                            binding.txtFocusChip.setText(R.string.capture_focus_check)
+                            binding.txtFocusChip.setTextColor(warning)
+                            binding.txtLightChip.setText(R.string.capture_light_check)
+                            binding.txtLightChip.setTextColor(warning)
+                        }
+                        QualityState.ACCEPTABLE -> {
+                            binding.txtQuality.setText(R.string.capture_quality_ok)
+                            binding.txtQuality.setTextColor(success)
+                            binding.txtFocusChip.setText(R.string.capture_focus_ok)
+                            binding.txtFocusChip.setTextColor(success)
+                            binding.txtLightChip.setText(R.string.capture_light_ok)
+                            binding.txtLightChip.setTextColor(success)
+                        }
+                        QualityState.UNKNOWN -> {
+                            binding.txtQuality.setText(R.string.capture_quality_unknown)
+                            binding.txtQuality.setTextColor(warning)
+                        }
                     }
                 }
-                is EngineResult.Err -> binding.txtQuality.setText(R.string.quality_unknown)
+                is EngineResult.Err -> binding.txtQuality.setText(R.string.capture_quality_unknown)
             }
         }
     }
@@ -133,7 +177,8 @@ class CaptureFragment : Fragment() {
         binding.imgPreview.visibility = View.GONE
         binding.previewView.visibility = View.VISIBLE
         binding.txtCaptureStatus.setText(R.string.capture_temp_cleared)
-        binding.txtQuality.setText(R.string.quality_unknown)
+        binding.txtQuality.setText(R.string.capture_quality_unknown)
+        binding.txtQuality.setTextColor(ContextCompat.getColor(requireContext(), R.color.fp_warning))
         ensureCameraPermission()
     }
 
@@ -158,7 +203,6 @@ class CaptureFragment : Fragment() {
     }
 
     override fun onDestroyView() {
-        // Discard unsaved temps
         if (pendingBytes != null) {
             pendingTemp?.delete()
             pendingBytes = null

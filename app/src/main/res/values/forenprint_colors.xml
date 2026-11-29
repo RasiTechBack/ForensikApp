@@ -10,4 +10,9 @@
     <color name="fp_warning">#986A16</color>
     <color name="fp_error">#B13C3C</color>
     <color name="fp_primary_container">#E8EEF4</color>
+    <color name="fp_success_container">#E4F2EA</color>
+    <color name="fp_warning_container">#F7F0DF</color>
+    <color name="fp_on_primary">#FFFFFF</color>
+    <color name="fp_chip_overlay">#F2FFFFFF</color>
 </resources>
+

@@ -41,12 +41,14 @@ class RegisterFragment : Fragment() {
 
     private fun refreshPhotoStatus() {
         viewLifecycleOwner.lifecycleScope.launch {
-            val samples = appContainer().sampleRepository.getAll().filter { !it.isSynthetic || true }
+            val samples = appContainer().sampleRepository.getAll()
             val recent = samples.take(2)
-            binding.txtPhotoStatus.text = if (recent.size >= 1) {
-                "Foto tersedia di arsip: ${recent.joinToString { it.id }}. Ambil/impor minimal satu foto sebelum registrasi."
+            binding.txtLinkedCount.text = getString(R.string.register_linked_count, samples.size)
+            binding.txtPhotoStatus.text = if (recent.isNotEmpty()) {
+                getString(R.string.register_photo_hint) + " " +
+                    recent.joinToString { it.id }
             } else {
-                "Belum ada foto. Ambil foto di menu Ambil Foto terlebih dahulu."
+                getString(R.string.register_photo_hint)
             }
         }
     }
@@ -74,6 +76,7 @@ class RegisterFragment : Fragment() {
                     val updated = photo.copy(subjectId = subject.id, fingerPosition = finger)
                     c.database.sampleDao().upsert(updated)
                     Toast.makeText(requireContext(), R.string.register_saved, Toast.LENGTH_SHORT).show()
+                    refreshPhotoStatus()
                 }
                 is EngineResult.Err -> Toast.makeText(requireContext(), R.string.error_save, Toast.LENGTH_SHORT).show()
             }

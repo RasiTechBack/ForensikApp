@@ -17,3 +17,5 @@ backend/.env
 *.log
 .kotlin/
 forenprint-kit/
+
+public-report/PUBLIC_URL.txt

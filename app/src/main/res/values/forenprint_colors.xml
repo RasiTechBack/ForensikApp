@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fp_primary">#233B56</color>
+    <color name="fp_surface">#FFFFFF</color>
+    <color name="fp_background">#F3F5F7</color>
+    <color name="fp_border">#D8DEE5</color>
+    <color name="fp_text_primary">#263746</color>
+    <color name="fp_text_secondary">#647484</color>
+    <color name="fp_success">#327653</color>
+    <color name="fp_warning">#986A16</color>
+    <color name="fp_error">#B13C3C</color>
+    <color name="fp_primary_container">#E8EEF4</color>
+</resources>

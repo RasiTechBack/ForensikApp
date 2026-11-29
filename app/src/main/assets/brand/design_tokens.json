@@ -1,0 +1,31 @@
+{
+  "colors": {
+    "primary": "#233B56",
+    "surface": "#FFFFFF",
+    "background": "#F3F5F7",
+    "border": "#D8DEE5",
+    "text_primary": "#263746",
+    "text_secondary": "#647484",
+    "success": "#327653",
+    "warning": "#986A16",
+    "error": "#B13C3C"
+  },
+  "radius_dp": {
+    "small": 4,
+    "medium": 6
+  },
+  "spacing_dp": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "typography_sp": {
+    "title": 22,
+    "body": 16,
+    "label": 13
+  },
+  "font": "Roboto"
+}

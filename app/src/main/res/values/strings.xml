@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ForenPrint</string>
+    <string name="app_subtitle">Registrasi &amp; Analisis Sidik Jari</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_capture">Ambil Foto</string>
+    <string name="nav_archive">Arsip</string>
+    <string name="nav_reports">Laporan</string>
+    <string name="nav_compare">Perbandingan</string>
+    <string name="nav_ai">Asisten AI</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="nav_about">Tentang</string>
+    <string name="nav_register">Registrasi</string>
+    <string name="nav_inspect">Pemeriksaan</string>
+
+    <string name="home_title">Beranda</string>
+    <string name="home_summary_samples">Sampel lokal: %1$d</string>
+    <string name="home_summary_inspections">Pemeriksaan: %1$d</string>
+    <string name="home_summary_comparisons">Perbandingan: %1$d</string>
+    <string name="home_summary_reports">Laporan: %1$d</string>
+    <string name="home_status_local">Pemrosesan: lokal (offline)</string>
+    <string name="home_status_ai_off">Asisten AI: nonaktif</string>
+    <string name="home_status_ai_on">Asisten AI: tersedia (opsional)</string>
+    <string name="home_empty_hint">Belum ada data. Mulai dengan mengambil foto atau registrasi sampel berizin.</string>
+    <string name="action_capture">Ambil Foto</string>
+    <string name="action_register">Registrasi</string>
+    <string name="action_compare">Bandingkan</string>
+    <string name="action_archive">Arsip</string>
+    <string name="action_reports">Laporan</string>
+    <string name="action_ai">Asisten AI</string>
+
+    <string name="capture_title">Ambil Foto</string>
+    <string name="capture_slot_a">Sampel A</string>
+    <string name="capture_slot_b">Sampel B</string>
+    <string name="capture_take">Ambil</string>
+    <string name="capture_retake">Ulangi</string>
+    <string name="capture_import">Impor</string>
+    <string name="capture_accept">Simpan pratinjau</string>
+    <string name="capture_cancel">Batalkan</string>
+    <string name="capture_guide">Posisikan jari dalam bingkai. Pastikan fokus tajam, pencahayaan merata, dan garis ridge terlihat. Tidak ada pengambilan otomatis.</string>
+    <string name="capture_permission_denied">Izin kamera ditolak. Anda masih dapat mengimpor gambar berizin dari galeri.</string>
+    <string name="capture_status_idle">Siap mengambil foto</string>
+    <string name="capture_status_ready">Pratinjau siap — konfirmasi sebelum menyimpan</string>
+    <string name="capture_temp_cleared">Foto sementara dihapus</string>
+    <string name="capture_saved">Sampel disimpan secara lokal</string>
+    <string name="quality_unknown">Kualitas: belum dievaluasi</string>
+    <string name="quality_low">Kualitas rendah — disarankan ulangi foto</string>
+    <string name="quality_acceptable">Kualitas dapat diperiksa secara visual</string>
+
+    <string name="inspect_title">Pemeriksaan</string>
+    <string name="inspect_tab_original">Asli</string>
+    <string name="inspect_tab_clean">Bersih</string>
+    <string name="inspect_tab_bw">Hitam Putih</string>
+    <string name="inspect_tab_detail">Detail</string>
+    <string name="inspect_process">Proses lokal</string>
+    <string name="inspect_reset_view">Reset tampilan</string>
+    <string name="inspect_disclaimer">Hasil peningkatan tampilan hanya untuk pemeriksaan visual edukatif. Bukan bukti identitas.</string>
+    <string name="inspect_detail_unvalidated">Anotasi ciri belum divalidasi</string>
+    <string name="inspect_no_sample">Pilih sampel dari arsip terlebih dahulu</string>
+
+    <string name="compare_title">Perbandingan</string>
+    <string name="compare_pick_a">Pilih sampel A</string>
+    <string name="compare_pick_b">Pilih sampel B</string>
+    <string name="compare_run">Periksa visual</string>
+    <string name="compare_notes">Catatan observasi</string>
+    <string name="compare_inconclusive">INCONCLUSIVE — syarat skala/kualitas tidak terverifikasi atau mesin eksperimental tidak tersedia</string>
+    <string name="compare_visual_only">Pemeriksaan visual saja. Skor mesin mentah bukan probabilitas identitas.</string>
+    <string name="compare_demo_badge">MODE DEMO</string>
+    <string name="compare_empty">Pilih dua sampel untuk dibandingkan secara berdampingan.</string>
+
+    <string name="register_title">Registrasi</string>
+    <string name="register_id">ID internal</string>
+    <string name="register_label">Label / nama panggilan (opsional)</string>
+    <string name="register_finger">Posisi jari</string>
+    <string name="register_consent">Saya/partisipan menyetujui penyimpanan lokal sampel untuk tujuan edukasi/pemeriksaan.</string>
+    <string name="register_consent_required">Persetujuan wajib sebelum menyimpan.</string>
+    <string name="register_save">Simpan registrasi</string>
+    <string name="register_saved">Registrasi disimpan</string>
+    <string name="register_no_nik_hint">Tidak meminta NIK, alamat, nomor telepon, atau foto wajah.</string>
+
+    <string name="archive_title">Arsip</string>
+    <string name="archive_search">Cari ID atau label</string>
+    <string name="archive_empty">Belum ada arsip. Registrasi sampel berizin untuk memulai.</string>
+    <string name="archive_filter_all">Semua posisi</string>
+    <string name="archive_delete">Hapus</string>
+    <string name="archive_revoke">Cabut persetujuan</string>
+    <string name="archive_verify">Verifikasi ulang</string>
+    <string name="archive_detail">Detail sampel</string>
+
+    <string name="report_title">Laporan</string>
+    <string name="report_empty">Belum ada laporan.</string>
+    <string name="report_create">Buat laporan</string>
+    <string name="report_export">Ekspor PDF</string>
+    <string name="report_preview">Pratinjau</string>
+    <string name="report_ai_summarize">Ringkas Pemeriksaan</string>
+    <string name="report_limitations">Batasan: prototipe edukasi lokal, bukan AFIS resmi atau alat pembuktian hukum.</string>
+    <string name="report_exported">PDF diekspor</string>
+    <string name="report_export_canceled">Ekspor dibatalkan</string>
+
+    <string name="ai_title">Asisten AI</string>
+    <string name="ai_off">Asisten AI nonaktif. Aktifkan di Pengaturan jika proxy tersedia.</string>
+    <string name="ai_consent">Saya setuju mengirim fakta nonidentifying ke proxy aplikasi.</string>
+    <string name="ai_preview_facts">Pratinjau fakta yang akan dikirim</string>
+    <string name="ai_send">Kirim ke asisten</string>
+    <string name="ai_local_fallback">Ringkasan template lokal (tanpa jaringan)</string>
+    <string name="ai_error_friendly">Asisten tidak tersedia saat ini. Gunakan ringkasan lokal.</string>
+    <string name="ai_delete_summary">Hapus ringkasan AI</string>
+    <string name="ai_labeled">Ringkasan AI (draf, perlu review manusia)</string>
+    <string name="ai_task_summary">Ringkasan observasi</string>
+    <string name="ai_task_quality">Saran kualitas foto</string>
+    <string name="ai_task_explain">Jelaskan istilah</string>
+    <string name="ai_task_draft">Draf narasi laporan</string>
+    <string name="ai_task_limits">Daftar keterbatasan</string>
+
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_privacy">Privasi &amp; retensi</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_ai_toggle">Aktifkan Asisten AI (opsional)</string>
+    <string name="settings_engine_info">Mesin lokal</string>
+    <string name="settings_session_timeout">Timeout sesi sensitif</string>
+    <string name="settings_no_secrets">Konfigurasi server tidak ditampilkan di aplikasi.</string>
+    <string name="settings_retention_hint">Data terkait dihapus saat persetujuan dicabut.</string>
+
+    <string name="about_title">Tentang</string>
+    <string name="about_credit">Dibuat oleh Rasi ❤️</string>
+    <string name="about_version">Versi %1$s (%2$d)</string>
+    <string name="about_description">ForenPrint adalah prototipe edukasi untuk registrasi dan pemeriksaan citra sidik jari secara lokal. Bukan AFIS resmi, bukan alat pembuktian hukum, dan bukan alat identifikasi publik.</string>
+    <string name="about_privacy">Data disimpan lokal di perangkat. Tidak ada unggahan biometrik default. Asisten AI opsional hanya menerima fakta nonidentifying melalui proxy.</string>
+    <string name="about_licenses">Lisensi library: AndroidX/Material (Apache 2.0), OkHttp (Apache 2.0), Kotlin Coroutines (Apache 2.0). Lihat README untuk daftar lengkap.</string>
+    <string name="about_engine_status">Mesin lokal: peningkatan tampilan Bitmap/OpenCV-compatible · Perbandingan visual · Adapter biometrik eksperimental tidak aktif secara default</string>
+
+    <string name="finger_thumb_r">Ibu jari kanan</string>
+    <string name="finger_index_r">Telunjuk kanan</string>
+    <string name="finger_middle_r">Jari tengah kanan</string>
+    <string name="finger_ring_r">Jari manis kanan</string>
+    <string name="finger_little_r">Kelingking kanan</string>
+    <string name="finger_thumb_l">Ibu jari kiri</string>
+    <string name="finger_index_l">Telunjuk kiri</string>
+    <string name="finger_middle_l">Jari tengah kiri</string>
+    <string name="finger_ring_l">Jari manis kiri</string>
+    <string name="finger_little_l">Kelingking kiri</string>
+    <string name="finger_unknown">Tidak ditentukan</string>
+
+    <string name="error_generic">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="error_save">Gagal menyimpan data.</string>
+    <string name="error_process">Pemrosesan gagal. Coba foto lain.</string>
+    <string name="loading">Memuat…</string>
+    <string name="confirm">Konfirmasi</string>
+    <string name="cancel">Batal</string>
+    <string name="delete_confirm">Hapus data terkait? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="revoke_confirm">Cabut persetujuan dan hapus data terkait?</string>
+    <string name="synthetic_badge">Sampel sintetis (demo)</string>
+    <string name="cd_logo">Logo ForenPrint</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_menu">Menu</string>
+</resources>

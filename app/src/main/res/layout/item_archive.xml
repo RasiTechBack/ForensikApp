@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:padding="12dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_border_box" android:minHeight="48dp">
+    <TextView android:id="@+id/txtId" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="@color/fp_text_primary" android:textStyle="bold"/>
+    <TextView android:id="@+id/txtMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/fp_text_secondary"/>
+    <TextView android:id="@+id/txtSynthetic" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/synthetic_badge" android:textSize="12sp" android:textColor="@color/fp_warning" android:visibility="gone"/>
+</LinearLayout>

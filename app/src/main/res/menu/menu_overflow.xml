@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/compareFragment" android:title="@string/nav_compare" android:icon="@drawable/ic_compare" />
+    <item android:id="@+id/registerFragment" android:title="@string/nav_register" android:icon="@drawable/ic_person_add" />
+    <item android:id="@+id/inspectFragment" android:title="@string/nav_inspect" android:icon="@drawable/ic_layers" />
+    <item android:id="@+id/aiAssistantFragment" android:title="@string/nav_ai" android:icon="@drawable/ic_ai_assistant" />
+    <item android:id="@+id/settingsFragment" android:title="@string/nav_settings" android:icon="@drawable/ic_settings" />
+    <item android:id="@+id/aboutFragment" android:title="@string/nav_about" android:icon="@drawable/ic_info" />
+</menu>

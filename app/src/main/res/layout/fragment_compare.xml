@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/compare_visual_only" android:textSize="14sp" android:textColor="@color/fp_text_secondary" android:paddingBottom="8dp"/>
+        <TextView android:id="@+id/txtDemoBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/compare_demo_badge" android:textColor="@color/fp_warning" android:visibility="gone" android:paddingBottom="8dp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPickA" style="@style/Widget.ForenPrint.Button.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/compare_pick_a" android:layout_marginBottom="8dp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPickB" style="@style/Widget.ForenPrint.Button.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/compare_pick_b" android:layout_marginBottom="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="180dp" android:orientation="horizontal">
+            <ImageView android:id="@+id/imgA" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:scaleType="fitCenter" android:background="@color/fp_border" android:contentDescription="@string/capture_slot_a" android:layout_marginEnd="4dp"/>
+            <ImageView android:id="@+id/imgB" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:scaleType="fitCenter" android:background="@color/fp_border" android:contentDescription="@string/capture_slot_b" android:layout_marginStart="4dp"/>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnRunCompare" style="@style/Widget.ForenPrint.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/compare_run" android:layout_marginTop="12dp"/>
+        <TextView android:id="@+id/txtCompareResult" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/compare_empty" android:textSize="14sp" android:textColor="@color/fp_text_primary" android:paddingTop="12dp"/>
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/compare_notes" android:layout_marginTop="8dp">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtNotes" android:layout_width="match_parent" android:layout_height="wrap_content" android:minLines="3" android:gravity="top"/>
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+</ScrollView>

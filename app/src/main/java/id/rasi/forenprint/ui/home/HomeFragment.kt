@@ -40,7 +40,7 @@ class HomeFragment : Fragment() {
     private fun refresh() {
         val c = appContainer()
         viewLifecycleOwner.lifecycleScope.launch {
-            DemoSeeder.ensureSyntheticSamples(c, requireContext())
+            runCatching { DemoSeeder.ensureSyntheticSamples(c, requireContext()) }
             val summary = c.sampleRepository.homeSummary(c.comparisonRepository.count(), c.reportRepository.count())
             // Bind real Room counts only — never hardcode mockup stats.
             binding.txtSummarySamples.text = summary.samples.toString()

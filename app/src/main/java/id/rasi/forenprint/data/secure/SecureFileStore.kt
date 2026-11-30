@@ -7,7 +7,6 @@ import android.util.Base64
 import java.io.File
 import java.security.KeyStore
 import java.security.MessageDigest
-import java.security.SecureRandom
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -28,9 +27,10 @@ class SecureFileStore(private val context: Context) {
 
     fun saveEncrypted(relativeName: String, plain: ByteArray): String {
         val key = getOrCreateKey()
-        val iv = ByteArray(12).also { SecureRandom().nextBytes(it) }
+        // AndroidKeyStore GCM forbids caller-provided IV on encrypt — let Keystore generate it.
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.ENCRYPT_MODE, key, GCMParameterSpec(128, iv))
+        cipher.init(Cipher.ENCRYPT_MODE, key)
+        val iv = cipher.iv
         val encrypted = cipher.doFinal(plain)
         val out = File(rootDir, relativeName)
         out.parentFile?.mkdirs()
@@ -56,9 +56,9 @@ class SecureFileStore(private val context: Context) {
 
     fun encryptField(plain: String): String {
         val key = getOrCreateKey()
-        val iv = ByteArray(12).also { SecureRandom().nextBytes(it) }
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.ENCRYPT_MODE, key, GCMParameterSpec(128, iv))
+        cipher.init(Cipher.ENCRYPT_MODE, key)
+        val iv = cipher.iv
         val encrypted = cipher.doFinal(plain.toByteArray(Charsets.UTF_8))
         return Base64.encodeToString(iv + encrypted, Base64.NO_WRAP)
     }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Force light ForenPrint chrome even under night config -->
+    <style name="Theme.ForenPrint" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/fp_primary</item>
+        <item name="colorPrimaryVariant">@color/fp_primary</item>
+        <item name="colorOnPrimary">@color/fp_on_primary</item>
+        <item name="colorSecondary">@color/fp_primary</item>
+        <item name="colorOnSecondary">@color/fp_on_primary</item>
+        <item name="colorSurface">@color/fp_surface</item>
+        <item name="colorOnSurface">@color/fp_text_primary</item>
+        <item name="android:colorBackground">@color/fp_background</item>
+        <item name="colorError">@color/fp_error</item>
+        <item name="android:statusBarColor">@color/fp_primary</item>
+        <item name="android:navigationBarColor">@color/fp_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="materialButtonStyle">@style/Widget.ForenPrint.Button</item>
+        <item name="toolbarStyle">@style/Widget.ForenPrint.Toolbar</item>
+    </style>
+</resources>

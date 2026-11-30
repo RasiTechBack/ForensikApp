@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ForenPrint — Laporan UI/UX (1:1 referensi)</title>
+  <style>
+    :root {
+      --primary: #233B56;
+      --surface: #FFFFFF;
+      --bg: #F3F5F7;
+      --border: #D8DEE5;
+      --text: #263746;
+      --muted: #647484;
+      --warning: #986A16;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Roboto, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 20px 24px; display: flex; gap: 16px; align-items: center;
+    }
+    header img { width: 48px; height: 48px; }
+    header h1 { margin: 0; font-size: 22px; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
+    .meta {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+      padding: 16px; margin-bottom: 24px; font-size: 14px; line-height: 1.5;
+    }
+    .meta strong { color: var(--warning); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    figure {
+      margin: 0; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; overflow: hidden;
+    }
+    figure a { display: block; color: inherit; text-decoration: none; }
+    figure img {
+      width: 100%; height: auto; display: block; background: #e8eef4;
+      border-bottom: 1px solid var(--border);
+    }
+    figcaption { padding: 12px 14px; }
+    figcaption strong { display: block; font-size: 15px; }
+    figcaption span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .full { margin-top: 28px; }
+    .full img { width: 100%; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="assets/logo_mark.png" alt="ForenPrint" />
+    <div>
+      <h1>ForenPrint — Laporan UI/UX</h1>
+      <p>Crop 1:1 dari <code>konsep_ui_ux.png</code> · Dibuat oleh Rasi ❤️</p>
+    </div>
+  </header>
+  <main>
+    <div class="meta">
+      <strong>Penting:</strong> Gambar di bawah adalah referensi konsep UI/UX (1:1 crop).
+      Angka statistik, label “cocok/identik”, NIK, dan data personal pada mockup
+      <em>bukan</em> hasil produksi — implementasi app mengikuti prompt (data nyata lokal, tanpa klaim AFIS/identitas hukum).
+    </div>
+    <div class="grid">
+      <figure>
+        <a href="screens/01-dashboard.png" target="_blank" rel="noopener">
+          <img src="screens/01-dashboard.png" alt="Dashboard" />
+          <figcaption><strong>1. Dashboard</strong><span>Ringkasan + menu utama</span></figcaption>
+        </a>
+      </figure>
+      <figure>
+        <a href="screens/02-capture.png" target="_blank" rel="noopener">
+          <img src="screens/02-capture.png" alt="Capture" />
+          <figcaption><strong>2. Ambil Sidik Jari</strong><span>Kamera + indikator kualitas</span></figcaption>
+        </a>
+      </figure>
+      <figure>
+        <a href="screens/03-analysis.png" target="_blank" rel="noopener">
+          <img src="screens/03-analysis.png" alt="Analysis" />
+          <figcaption><strong>3. Pemeriksaan</strong><span>Asli / Enhance / Mapping</span></figcaption>
+        </a>
+      </figure>
+      <figure>
+        <a href="screens/04-compare.png" target="_blank" rel="noopener">
+          <img src="screens/04-compare.png" alt="Compare" />
+          <figcaption><strong>4. Perbandingan</strong><span>Sampel A/B berdampingan</span></figcaption>
+        </a>
+      </figure>
+      <figure>
+        <a href="screens/05-registry.png" target="_blank" rel="noopener">
+          <img src="screens/05-registry.png" alt="Registry" />
+          <figcaption><strong>5. Registrasi</strong><span>Form subjek (konsep)</span></figcaption>
+        </a>
+      </figure>
+    </div>
+    <div class="full">
+      <h2 style="font-size:18px;margin:0 0 12px">Referensi penuh</h2>
+      <a href="screens/00-referensi-penuh.png" target="_blank" rel="noopener">
+        <img src="screens/00-referensi-penuh.png" alt="Referensi konsep UI/UX penuh" />
+      </a>
+    </div>
+  </main>
+  <footer>ForenPrint UI report · crop 1:1 dari aset referensi kit</footer>
+</body>
+</html>

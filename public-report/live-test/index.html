@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ForenPrint — Live APK Test</title>
+  <style>
+    body { font-family: Roboto, system-ui, sans-serif; margin: 0; background: #F3F5F7; color: #263746; }
+    header { background: #233B56; color: #fff; padding: 20px 24px; }
+    main { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+    .pass { color: #327653; font-weight: 600; }
+    .meta { background: #fff; border: 1px solid #D8DEE5; border-radius: 6px; padding: 16px; margin-bottom: 20px; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    figure { margin: 0; background: #fff; border: 1px solid #D8DEE5; border-radius: 6px; overflow: hidden; }
+    img { width: 100%; display: block; }
+    figcaption { padding: 10px 12px; font-size: 13px; }
+    ul { padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0;font-size:22px">ForenPrint — Live APK Test</h1>
+    <p style="margin:6px 0 0;opacity:.9">Emulator Android 14 · id.rasi.forenprint.debug · 1.0.0-debug</p>
+  </header>
+  <main>
+    <div class="meta">
+      <div class="pass">HASIL: PASS (setelah perbaikan Keystore IV)</div>
+      <ul>
+        <li>Install APK debug: sukses</li>
+        <li>Launch MainActivity: sukses</li>
+        <li>Crash awal <code>Caller-provided IV not permitted</code> → diperbaiki (Keystore generate IV)</li>
+        <li>Beranda menampilkan count nyata (Records=2 dari fixture sintetis)</li>
+        <li>Capture / Archive / Reports / About / Register / Inspect / Compare / AI: terbuka tanpa fatal</li>
+        <li>About memuat teks <strong>Dibuat oleh Rasi ❤️</strong></li>
+        <li>Archive menandai sampel sintetis sebagai demo</li>
+      </ul>
+      <p>Device: emulator Pixel 6 API 34 (google_apis x86_64) · Package: <code>id.rasi.forenprint.debug</code></p>
+    </div>
+    <div class="grid">
+      <figure><a href="01-home.png"><img src="01-home.png" alt="Home" /></a><figcaption>01 Home</figcaption></figure>
+      <figure><a href="02-capture.png"><img src="02-capture.png" alt="Capture" /></a><figcaption>02 Capture</figcaption></figure>
+      <figure><a href="03-archive.png"><img src="03-archive.png" alt="Archive" /></a><figcaption>03 Archive</figcaption></figure>
+      <figure><a href="04-reports.png"><img src="04-reports.png" alt="Reports" /></a><figcaption>04 Reports</figcaption></figure>
+      <figure><a href="05-overflow-menu.png"><img src="05-overflow-menu.png" alt="Menu" /></a><figcaption>05 Overflow menu</figcaption></figure>
+      <figure><a href="06-about.png"><img src="06-about.png" alt="About" /></a><figcaption>06 About</figcaption></figure>
+      <figure><a href="07-compare.png"><img src="07-compare.png" alt="Compare" /></a><figcaption>07 Compare</figcaption></figure>
+      <figure><a href="08-register.png"><img src="08-register.png" alt="Register" /></a><figcaption>08 Register</figcaption></figure>
+      <figure><a href="09-inspect.png"><img src="09-inspect.png" alt="Inspect" /></a><figcaption>09 Inspect</figcaption></figure>
+      <figure><a href="10-ai.png"><img src="10-ai.png" alt="AI" /></a><figcaption>10 AI Assistant</figcaption></figure>
+    </div>
+  </main>
+</body>
+</html>

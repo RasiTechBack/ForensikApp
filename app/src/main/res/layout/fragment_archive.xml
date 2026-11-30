@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/archive_search">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtSearch" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:minHeight="48dp"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <Spinner android:id="@+id/spinnerFingerFilter" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp"/>
+    <TextView android:id="@+id/txtEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/archive_empty" android:textColor="@color/fp_text_secondary" android:paddingTop="24dp" android:visibility="gone"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerArchive" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp"/>
+</LinearLayout>

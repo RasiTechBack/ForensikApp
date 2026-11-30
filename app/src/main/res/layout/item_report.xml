@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:padding="12dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_border_box" android:minHeight="48dp">
+    <TextView android:id="@+id/txtReportId" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="@color/fp_text_primary" android:textStyle="bold"/>
+    <TextView android:id="@+id/txtReportMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/fp_text_secondary"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnExport" style="@style/Widget.ForenPrint.Button.Outlined" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/report_export" android:layout_marginTop="8dp"/>
+</LinearLayout>

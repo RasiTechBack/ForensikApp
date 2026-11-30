@@ -35,6 +35,8 @@
     <string name="home_status_ai_off">AI Assistant: off</string>
     <string name="home_status_ai_on">AI Assistant: available (optional)</string>
     <string name="home_empty_hint">No data yet. Start by capturing a photo or registering a consented sample.</string>
+    <string name="home_edu_banner">Local educational prototype. Not AFIS, not legal evidence, and no identity matching.</string>
+    <string name="home_more_menu">More menu</string>
     <string name="home_stats_hidden_hint">Proportion stats appear after local data exists (not demo numbers).</string>
     <string name="action_capture">Capture</string>
     <string name="action_register">Register</string>
@@ -55,8 +57,10 @@
     <string name="capture_live">Live Camera</string>
     <string name="capture_focus_ok">Focus ✓ OK</string>
     <string name="capture_focus_check">Focus — check</string>
+    <string name="capture_focus_unevaluated">Focus — not evaluated</string>
     <string name="capture_light_ok">Lighting ✓ Good</string>
     <string name="capture_light_check">Lighting — check</string>
+    <string name="capture_light_unevaluated">Lighting — not evaluated</string>
     <string name="capture_quality_ok">Quality ✓ Acceptable</string>
     <string name="capture_quality_low">Quality — low</string>
     <string name="capture_quality_unknown">Quality — not evaluated</string>
@@ -94,14 +98,15 @@
     <string name="compare_pick_b">Choose sample B</string>
     <string name="compare_sample_a">Sample A</string>
     <string name="compare_sample_b">Sample B</string>
-    <string name="compare_run">Visual check</string>
+    <string name="compare_run">Visual check (educational)</string>
     <string name="compare_overlay">View Overlay</string>
+    <string name="compare_edu_result">%1$s</string>
     <string name="compare_make_report">Create PDF Report</string>
     <string name="compare_detail_title">Analysis Detail</string>
     <string name="compare_status_review">Status: Needs review</string>
     <string name="compare_notes">Observation notes</string>
     <string name="compare_inconclusive_label">INCONCLUSIVE</string>
-    <string name="compare_inconclusive">INCONCLUSIVE — scale/quality not verified or experimental engine unavailable</string>
+    <string name="compare_inconclusive">INCONCLUSIVE — educational visual inspection only; no identity matching</string>
     <string name="compare_visual_only">Visual inspection only. Raw engine scores are not identity probabilities.</string>
     <string name="compare_demo_badge">DEMO MODE</string>
     <string name="compare_empty">Choose two samples for side-by-side comparison.</string>
@@ -124,6 +129,7 @@
     <string name="register_privacy_title">Biometric data access is protected</string>
     <string name="register_privacy_body">Fingerprint data is stored locally on device. No default biometric upload. Revoke consent to delete related data.</string>
     <string name="register_photo_hint">Capture or import a fingerprint photo before saving registration.</string>
+    <string name="register_need_capture">Capture a sample first before registration.</string>
     <string name="archive_title">Archive</string>
     <string name="archive_search">Search ID or label</string>
     <string name="archive_empty">No archive yet. Register a consented sample to begin.</string>
@@ -139,6 +145,8 @@
     <string name="report_preview">Preview</string>
     <string name="report_ai_summarize">Summarize inspection</string>
     <string name="report_limitations">Limitations: local educational prototype, not an official AFIS or legal evidence tool.</string>
+    <string name="report_need_sample">No local sample yet. Capture a photo before creating a report.</string>
+    <string name="report_title_local">Local inspection (educational)</string>
     <string name="report_exported">PDF exported</string>
     <string name="report_export_canceled">Export canceled</string>
     <string name="ai_title">AI Assistant</string>
@@ -160,6 +168,7 @@
     <string name="settings_language">Language</string>
     <string name="settings_ai_toggle">Enable AI Assistant (optional)</string>
     <string name="settings_engine_info">Local engines</string>
+    <string name="settings_engine_body">Capture: CameraX (not a biometric scanner)\nEnhancement: %1$s\nComparison: %2$s (educational visual only)\nNo identity matching / AFIS / match scores</string>
     <string name="settings_session_timeout">Sensitive session timeout</string>
     <string name="settings_no_secrets">Server configuration is not shown in the app.</string>
     <string name="settings_retention_hint">Related data is deleted when consent is revoked.</string>
@@ -169,7 +178,7 @@
     <string name="about_description">ForenPrint is an educational prototype for local fingerprint image registration and inspection. Not an official AFIS, not a legal evidence tool, and not a public identification tool.</string>
     <string name="about_privacy">Data is stored locally on device. No default biometric upload. Optional AI assistant only receives nonidentifying facts via proxy.</string>
     <string name="about_licenses">Library licenses: AndroidX/Material (Apache 2.0), OkHttp (Apache 2.0), Kotlin Coroutines (Apache 2.0). See README for the full list.</string>
-    <string name="about_engine_status">Local engines: Bitmap/OpenCV-compatible enhancement · Visual comparison · Experimental biometric adapter inactive by default</string>
+    <string name="about_engine_status">Local engines: Bitmap enhancement · Educational visual comparison only · No biometric / AFIS adapter</string>
     <string name="finger_thumb_r">Right thumb</string>
     <string name="finger_index_r">Right index</string>
     <string name="finger_middle_r">Right middle</string>

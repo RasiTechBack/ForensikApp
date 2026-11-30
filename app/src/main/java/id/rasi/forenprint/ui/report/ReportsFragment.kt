@@ -46,11 +46,15 @@ class ReportsFragment : Fragment() {
 
     private fun createReport() {
         viewLifecycleOwner.lifecycleScope.launch {
-            val sample = appContainer().sampleRepository.getAll().firstOrNull()
+            val sample = appContainer().sampleRepository.getAll().firstOrNull { !it.isSynthetic }
+            if (sample == null) {
+                Toast.makeText(requireContext(), R.string.report_need_sample, Toast.LENGTH_SHORT).show()
+                return@launch
+            }
             val report = appContainer().reportRepository.create(
-                sampleId = sample?.id,
+                sampleId = sample.id,
                 comparisonId = null,
-                title = "Pemeriksaan lokal",
+                title = getString(R.string.report_title_local),
                 fileRef = null
             )
             Toast.makeText(requireContext(), report.id, Toast.LENGTH_SHORT).show()

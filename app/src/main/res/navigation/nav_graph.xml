@@ -10,7 +10,9 @@
     <fragment android:id="@+id/reportsFragment" android:name="id.rasi.forenprint.ui.report.ReportsFragment" android:label="@string/nav_reports" />
     <fragment android:id="@+id/compareFragment" android:name="id.rasi.forenprint.ui.compare.CompareFragment" android:label="@string/nav_compare" />
     <fragment android:id="@+id/registerFragment" android:name="id.rasi.forenprint.ui.register.RegisterFragment" android:label="@string/nav_register" />
-    <fragment android:id="@+id/inspectFragment" android:name="id.rasi.forenprint.ui.inspect.InspectFragment" android:label="@string/nav_inspect" />
+    <fragment android:id="@+id/inspectFragment" android:name="id.rasi.forenprint.ui.inspect.InspectFragment" android:label="@string/nav_inspect">
+        <argument android:name="sampleId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+    </fragment>
     <fragment android:id="@+id/aiAssistantFragment" android:name="id.rasi.forenprint.ui.ai.AiAssistantFragment" android:label="@string/nav_ai" />
     <fragment android:id="@+id/settingsFragment" android:name="id.rasi.forenprint.ui.settings.SettingsFragment" android:label="@string/nav_settings" />
     <fragment android:id="@+id/aboutFragment" android:name="id.rasi.forenprint.ui.about.AboutFragment" android:label="@string/nav_about" />

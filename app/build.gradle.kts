@@ -35,7 +35,8 @@ android {
             // Emulator loopback to host machine running backend/
             buildConfigField("String", "AI_PROXY_BASE_URL", "\"http://10.0.2.2:8080\"")
             buildConfigField("boolean", "AI_FEATURE_COMPILED", "true")
-            buildConfigField("boolean", "AI_ENABLED_DEFAULT", "true")
+            // AI remains opt-in even in debug — never on by default.
+            buildConfigField("boolean", "AI_ENABLED_DEFAULT", "false")
         }
     }
 

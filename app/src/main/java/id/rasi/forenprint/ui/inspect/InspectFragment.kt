@@ -47,7 +47,7 @@ class InspectFragment : Fragment() {
         binding.btnTabDetail.setOnClickListener { selectTab(3) }
         binding.btnProcess.setOnClickListener { process() }
         binding.btnResetView.setOnClickListener { selectTab(0) }
-        loadLatest()
+        loadSample(arguments?.getString("sampleId"))
     }
 
     private fun selectTab(index: Int) {
@@ -73,9 +73,10 @@ class InspectFragment : Fragment() {
         }
     }
 
-    private fun loadLatest() {
+    private fun loadSample(preferredId: String?) {
         viewLifecycleOwner.lifecycleScope.launch {
-            val sample = appContainer().sampleRepository.getAll().firstOrNull()
+            val all = appContainer().sampleRepository.getAll().filter { !it.isSynthetic }
+            val sample = preferredId?.let { id -> all.firstOrNull { it.id == id } } ?: all.firstOrNull()
             if (sample == null) {
                 binding.txtMeta.setText(R.string.inspect_no_sample)
                 binding.txtMetaQuality.setText(R.string.quality_unknown)
@@ -88,7 +89,6 @@ class InspectFragment : Fragment() {
             clean = appContainer().sampleRepository.readProcessed(sample)
             bw = appContainer().sampleRepository.readBw(sample)
             metaText = "ID=${sample.id} hash=${sample.sha256Original.take(16)}… ${sample.width}x${sample.height} quality=${sample.qualityState} scale=${sample.scaleState} engine=${sample.engineVersion ?: "-"}"
-            if (sample.isSynthetic) metaText += " | DEMO"
             binding.txtMeta.text = metaText
             binding.txtMetaEngine.text = sample.engineVersion ?: "—"
             binding.txtMetaQuality.text = when (sample.qualityState) {

@@ -193,6 +193,11 @@ class SampleRepository(
         auditRepository.log("sample_deleted", "sample")
     }
 
+    /** Removes demo/synthetic fixtures so the educational app never presents seeded data as real. */
+    suspend fun purgeSyntheticSamples() = withContext(Dispatchers.IO) {
+        sampleDao.getSynthetic().forEach { delete(it.id) }
+    }
+
     suspend fun homeSummary(comparisonCount: Int, reportCount: Int): HomeSummary = withContext(Dispatchers.IO) {
         HomeSummary(
             samples = sampleDao.count(),

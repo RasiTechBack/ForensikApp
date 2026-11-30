@@ -68,19 +68,3 @@ interface ConsentRepository {
     suspend fun revoke(consentId: String): EngineResult<Unit>
 }
 
-/**
- * Contactless biometric capture SDK adapter placeholder.
- * Not bundled — no proprietary binary without license review.
- */
-interface ContactlessCaptureAdapter {
-    val isAvailable: Boolean
-    suspend fun capture(): EngineResult<ByteArray>
-}
-
-class UnavailableContactlessAdapter : ContactlessCaptureAdapter {
-    override val isAvailable: Boolean = false
-    override suspend fun capture(): EngineResult<ByteArray> =
-        EngineResult.Err(id.rasi.forenprint.data.model.EngineError.NotAvailable(
-            "Contactless SDK not integrated. Use CameraX capture or Photo Picker."
-        ))
-}

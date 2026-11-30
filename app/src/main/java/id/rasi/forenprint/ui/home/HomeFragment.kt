@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.widget.PopupMenu
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -23,25 +22,16 @@ class HomeFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        binding.btnCapture.setOnClickListener { findNavController().navigate(R.id.captureFragment) }
-        binding.btnRegister.setOnClickListener { findNavController().navigate(R.id.registerFragment) }
-        binding.btnCompare.setOnClickListener { findNavController().navigate(R.id.compareFragment) }
-        binding.btnArchive.setOnClickListener { findNavController().navigate(R.id.archiveFragment) }
-        binding.btnReports.setOnClickListener { findNavController().navigate(R.id.reportsFragment) }
-        binding.btnAi.setOnClickListener { findNavController().navigate(R.id.aiAssistantFragment) }
-        binding.btnHomeMenu.setOnClickListener { showOverflow(it) }
+        // Simplified destinations: Home / Camera / Result / History / Database
+        binding.btnCapture.setOnClickListener { findNavController().navigate(R.id.cameraFragment) }
+        binding.btnRegister.setOnClickListener { findNavController().navigate(R.id.resultFragment) }
+        binding.btnCompare.setOnClickListener { findNavController().navigate(R.id.historyFragment) }
+        binding.btnArchive.setOnClickListener { findNavController().navigate(R.id.databaseFragment) }
+        binding.btnReports.setOnClickListener { findNavController().navigate(R.id.resultFragment) }
+        binding.btnAi.setOnClickListener { findNavController().navigate(R.id.databaseFragment) }
+        binding.btnHomeMenu.visibility = View.GONE
+        binding.txtEduBanner.setText(R.string.home_online_banner)
         refresh()
-    }
-
-    private fun showOverflow(anchor: View) {
-        PopupMenu(requireContext(), anchor).apply {
-            menuInflater.inflate(R.menu.menu_overflow, menu)
-            setOnMenuItemClickListener { item ->
-                findNavController().navigate(item.itemId)
-                true
-            }
-            show()
-        }
     }
 
     override fun onResume() {
@@ -51,8 +41,8 @@ class HomeFragment : Fragment() {
 
     private fun refresh() {
         val c = appContainer()
+        c.settingsRepository.setAiEnabled(true)
         viewLifecycleOwner.lifecycleScope.launch {
-            // Remove leftover synthetic/demo fixtures so the app never pretends to hold real forensic data.
             runCatching { c.sampleRepository.purgeSyntheticSamples() }
             val summary = c.sampleRepository.homeSummary(c.comparisonRepository.count(), c.reportRepository.count())
             binding.txtSummarySamples.text = summary.samples.toString()
@@ -60,11 +50,10 @@ class HomeFragment : Fragment() {
             binding.txtSummaryReports.text = summary.reports.toString()
             binding.txtSummaryComparisons.text = getString(R.string.home_summary_comparisons, summary.comparisons)
             binding.txtEmptyHint.visibility = if (summary.samples == 0) View.VISIBLE else View.GONE
-            binding.txtStatsHint.visibility = if (summary.samples == 0) View.VISIBLE else View.GONE
-            val aiOn = c.settingsRepository.isAiEnabled()
-            val aiStatus = if (aiOn) R.string.home_status_ai_on else R.string.home_status_ai_off
-            binding.txtStatusAi.setText(aiStatus)
-            binding.txtAiCardStatus.setText(aiStatus)
+            binding.txtStatsHint.visibility = View.GONE
+            binding.txtStatusAi.setText(R.string.home_status_ai_on)
+            binding.txtAiCardStatus.setText(R.string.home_status_ai_on)
+            binding.txtStatusLocal.setText(R.string.home_online_banner)
         }
     }
 

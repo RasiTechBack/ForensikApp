@@ -86,21 +86,26 @@ export function summaryRouter(config: AppConfig): Router {
       return res.status(400).json({ error: "invalid_schema" });
     }
 
-    if (!config.aiEnabled || !config.deepseekApiKey) {
+    const useOpenAi = config.provider === "openai" && Boolean(config.openaiApiKey);
+    const useDeepseek = config.provider === "deepseek" && Boolean(config.deepseekApiKey);
+    if (!config.aiEnabled || (!useOpenAi && !useDeepseek)) {
       return res.json(localFallback(parsed.data.task));
     }
 
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), config.timeoutMs);
-      const response = await fetch(`${config.deepseekBaseUrl}/chat/completions`, {
+      const baseUrl = useOpenAi ? config.openaiBaseUrl : config.deepseekBaseUrl;
+      const apiKey = useOpenAi ? config.openaiApiKey : config.deepseekApiKey;
+      const model = useOpenAi ? config.openaiModel : config.deepseekModel;
+      const response = await fetch(`${baseUrl}/chat/completions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${config.deepseekApiKey}`,
+          Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: config.deepseekModel,
+          model,
           temperature: 0.2,
           max_tokens: config.maxOutputTokens,
           response_format: { type: "json_object" },

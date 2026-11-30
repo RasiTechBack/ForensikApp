@@ -39,7 +39,17 @@ data class SampleEntity(
     val scaleState: ScaleState,
     val isSynthetic: Boolean,
     val width: Int,
-    val height: Int
+    val height: Int,
+    /** AI analysis JSON / summary text */
+    val aiSummary: String? = null,
+    /** Comma-separated feature tags for local matching */
+    val featureTags: String? = null,
+    /** SVG vector from AI (may be large; kept local only) */
+    val vectorSvg: String? = null,
+    /** Person display label (local) */
+    val personLabel: String? = null,
+    /** Free-form person notes (local, not NIK) */
+    val personNotes: String? = null
 )
 
 @Entity(tableName = "comparisons")

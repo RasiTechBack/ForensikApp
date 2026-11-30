@@ -156,12 +156,92 @@ class SampleRepository(
             scaleState = ScaleState.UNVERIFIED,
             isSynthetic = isSynthetic,
             width = width,
-            height = height
+            height = height,
+            aiSummary = null,
+            featureTags = null,
+            vectorSvg = null,
+            personLabel = null,
+            personNotes = null
         )
         sampleDao.upsert(entity)
         auditRepository.log("sample_saved", "sample")
         entity
     }
+
+    suspend fun saveWithAi(
+        bytes: ByteArray,
+        fingerPosition: FingerPosition,
+        qualityState: QualityState,
+        qualityReasons: List<String>,
+        width: Int,
+        height: Int,
+        aiSummary: String?,
+        featureTags: List<String>,
+        vectorSvg: String?,
+        bwBytes: ByteArray?,
+        personLabel: String? = null,
+        personNotes: String? = null
+    ): SampleEntity = withContext(Dispatchers.IO) {
+        val saved = saveOriginal(
+            bytes = bytes,
+            fingerPosition = fingerPosition,
+            subjectId = null,
+            isSynthetic = false,
+            qualityState = qualityState,
+            qualityReasons = qualityReasons,
+            width = width,
+            height = height
+        )
+        var updated = saved.copy(
+            aiSummary = aiSummary,
+            featureTags = featureTags.joinToString(","),
+            vectorSvg = vectorSvg,
+            personLabel = personLabel,
+            personNotes = personNotes,
+            engineVersion = "openai-vision"
+        )
+        if (bwBytes != null) {
+            val bwRef = secureFileStore.saveEncrypted("${saved.id}/bw.png", bwBytes)
+            updated = updated.copy(bwRef = bwRef, processedRef = bwRef)
+        }
+        sampleDao.update(updated)
+        auditRepository.log("sample_ai_saved", "sample")
+        updated
+    }
+
+    suspend fun updatePerson(sampleId: String, label: String?, notes: String?): SampleEntity? =
+        withContext(Dispatchers.IO) {
+            val existing = sampleDao.get(sampleId) ?: return@withContext null
+            val updated = existing.copy(personLabel = label, personNotes = notes)
+            sampleDao.update(updated)
+            updated
+        }
+
+    /** Local tag overlap match against saved records (not biometric AFIS). */
+    suspend fun findLocalMatch(tags: List<String>, minScore: Float = 0.35f): id.rasi.forenprint.data.model.LocalMatch? =
+        withContext(Dispatchers.IO) {
+            if (tags.isEmpty()) return@withContext null
+            val needle = tags.map { it.lowercase().trim() }.filter { it.isNotBlank() }.toSet()
+            if (needle.isEmpty()) return@withContext null
+            var best: id.rasi.forenprint.data.model.LocalMatch? = null
+            for (s in sampleDao.getAll().filter { !it.isSynthetic && !it.featureTags.isNullOrBlank() }) {
+                val have = s.featureTags!!.split(',').map { it.lowercase().trim() }.filter { it.isNotBlank() }.toSet()
+                if (have.isEmpty()) continue
+                val inter = needle.intersect(have).size.toFloat()
+                val union = needle.union(have).size.toFloat().coerceAtLeast(1f)
+                val score = inter / union
+                if (score >= minScore && (best == null || score > best!!.score)) {
+                    best = id.rasi.forenprint.data.model.LocalMatch(
+                        sampleId = s.id,
+                        personLabel = s.personLabel,
+                        personNotes = s.personNotes,
+                        score = score,
+                        featureTags = have.toList()
+                    )
+                }
+            }
+            best
+        }
 
     suspend fun attachProcessed(sampleId: String, clean: ByteArray, bw: ByteArray, engineVersion: String): SampleEntity? =
         withContext(Dispatchers.IO) {

@@ -5,15 +5,19 @@
         android:icon="@drawable/ic_home"
         android:title="@string/nav_home" />
     <item
-        android:id="@+id/captureFragment"
+        android:id="@+id/cameraFragment"
         android:icon="@drawable/ic_camera"
-        android:title="@string/nav_capture" />
+        android:title="@string/nav_camera" />
     <item
-        android:id="@+id/archiveFragment"
+        android:id="@+id/resultFragment"
+        android:icon="@drawable/ic_layers"
+        android:title="@string/nav_result" />
+    <item
+        android:id="@+id/historyFragment"
         android:icon="@drawable/ic_archive"
-        android:title="@string/nav_archive" />
+        android:title="@string/nav_history" />
     <item
-        android:id="@+id/reportsFragment"
+        android:id="@+id/databaseFragment"
         android:icon="@drawable/ic_report"
-        android:title="@string/nav_reports" />
+        android:title="@string/nav_database" />
 </menu>

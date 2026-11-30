@@ -55,15 +55,22 @@
   <header>
     <img src="assets/logo_mark.png" alt="ForenPrint" />
     <div>
-      <h1>ForenPrint — Laporan UI/UX</h1>
-      <p>Crop 1:1 dari <code>konsep_ui_ux.png</code> · Dibuat oleh Rasi ❤️</p>
+      <h1>ForenPrint — Online AI</h1>
+      <p>Home · Kamera · Hasil · History · Database · Dibuat oleh Rasi ❤️</p>
     </div>
   </header>
   <main>
     <div class="meta">
-      <strong>Penting:</strong> Gambar di bawah adalah referensi konsep UI/UX (1:1 crop).
-      Angka statistik, label “cocok/identik”, NIK, dan data personal pada mockup
-      <em>bukan</em> hasil produksi — implementasi app mengikuti prompt (data nyata lokal, tanpa klaim AFIS/identitas hukum).
+      <p style="margin:0 0 12px">
+        <a href="ForenPrint-debug.apk" download
+           style="display:inline-block;background:#233B56;color:#fff;text-decoration:none;padding:12px 18px;border-radius:6px;font-weight:600">
+          Download APK debug (ForenPrint)
+        </a>
+      </p>
+      <strong>Mode online AI:</strong> analisis OpenAI via proxy server (key hanya di <code>backend/.env</code>).
+      Scan kamera/galeri → cocokkan DB lokal → simpan detail orang / tampilkan match.
+      History compare maks 5. Bukan AFIS resmi / bukan bukti hukum.
+      <strong>Rotate OpenAI key</strong> jika pernah dipaste di chat.
     </div>
     <div class="grid">
       <figure>

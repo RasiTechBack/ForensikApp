@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ForenPrint — Live Test v2 (edu-only)</title>
+  <style>
+    body { font-family: Roboto, system-ui, sans-serif; margin: 0; background: #F3F5F7; color: #263746; }
+    header { background: #233B56; color: #fff; padding: 20px 24px; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+    .pass { color: #327653; font-weight: 600; }
+    .meta { background: #fff; border: 1px solid #D8DEE5; border-radius: 6px; padding: 16px; margin-bottom: 20px; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    figure { margin: 0; background: #fff; border: 1px solid #D8DEE5; border-radius: 6px; overflow: hidden; }
+    img { width: 100%; display: block; }
+    figcaption { padding: 10px 12px; font-size: 12px; }
+    ul { padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0;font-size:22px">ForenPrint — Live Test v2</h1>
+    <p style="margin:6px 0 0;opacity:.9">Material enterprise light · mock/demo removed · emulator API 34</p>
+  </header>
+  <main>
+    <div class="meta">
+      <div class="pass">HASIL: PASS</div>
+      <ul>
+        <li>Fresh install counts = 0 (no DemoSeeder / no synthetic fixtures)</li>
+        <li>Edu banner: Not AFIS / no identity matching</li>
+        <li>Capture: Focus/Light “not evaluated” until frame; Flash stub removed</li>
+        <li>Archive → Inspection; Compare visual → INCONCLUSIVE; no Overlay stub</li>
+        <li>Register without NIK; Reports create + export; AI local template</li>
+        <li>Settings: CameraX + visual-edu only; no SourceAFIS</li>
+        <li>About: Dibuat oleh Rasi ❤️ · no FATAL EXCEPTION</li>
+      </ul>
+    </div>
+    <div class="grid" id="g"></div>
+  </main>
+  <script>
+    const files = [
+      '01-home','02-capture','03-after-take','04-after-save','05-archive','06-inspect-from-archive',
+      '07-inspect-clean-tab','08-inspect-processed','09-reports','10-reports-created','11-overflow','12-about',
+      '13-settings','14-register','15-register-save','16-compare','17-compare-run','18-ai','19-ai-local','20-reports-export'
+    ];
+    const g = document.getElementById('g');
+    for (const f of files) {
+      const fig = document.createElement('figure');
+      fig.innerHTML = `<a href="${f}.png"><img src="${f}.png" alt="${f}"></a><figcaption>${f}</figcaption>`;
+      g.appendChild(fig);
+    }
+  </script>
+</body>
+</html>

@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import id.rasi.forenprint.R
 import id.rasi.forenprint.databinding.FragmentSettingsBinding
 import id.rasi.forenprint.util.appContainer
 
@@ -21,13 +22,11 @@ class SettingsFragment : Fragment() {
         val settings = appContainer().settingsRepository
         binding.switchAi.isChecked = settings.isAiEnabled()
         binding.switchAi.setOnCheckedChangeListener { _, checked -> settings.setAiEnabled(checked) }
-        binding.txtEngineInfo.text = buildString {
-            appendLine("Capture: CameraX (bukan pemindai biometrik)")
-            appendLine("Enhancement: ${appContainer().enhancementEngine.engineVersion}")
-            appendLine("Comparison: ${appContainer().comparisonEngine.engineVersion}")
-            appendLine("Contactless SDK: tidak terintegrasi")
-            appendLine("SourceAFIS adapter: stub/inconclusive")
-        }
+        binding.txtEngineInfo.text = getString(
+            R.string.settings_engine_body,
+            appContainer().enhancementEngine.engineVersion,
+            appContainer().comparisonEngine.engineVersion
+        )
     }
 
     override fun onDestroyView() {

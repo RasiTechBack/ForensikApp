@@ -37,6 +37,8 @@
     <string name="home_status_ai_on">Asisten AI: tersedia (opsional)</string>
     <string name="home_empty_hint">Belum ada data. Mulai dengan mengambil foto atau registrasi sampel berizin.</string>
     <string name="home_stats_hidden_hint">Statistik proporsi ditampilkan setelah data lokal tersedia (bukan angka demo).</string>
+    <string name="home_edu_banner">Prototipe edukasi lokal. Bukan AFIS, bukan alat bukti hukum, dan tidak melakukan pencocokan identitas.</string>
+    <string name="home_more_menu">Menu lainnya</string>
     <string name="action_capture">Ambil Foto</string>
     <string name="action_register">Registrasi</string>
     <string name="action_compare">Bandingkan</string>
@@ -57,8 +59,10 @@
     <string name="capture_live">Live Kamera</string>
     <string name="capture_focus_ok">Fokus ✓ OK</string>
     <string name="capture_focus_check">Fokus — periksa</string>
+    <string name="capture_focus_unevaluated">Fokus — belum dinilai</string>
     <string name="capture_light_ok">Pencahayaan ✓ Baik</string>
     <string name="capture_light_check">Pencahayaan — periksa</string>
+    <string name="capture_light_unevaluated">Pencahayaan — belum dinilai</string>
     <string name="capture_quality_ok">Kualitas ✓ Layak</string>
     <string name="capture_quality_low">Kualitas — rendah</string>
     <string name="capture_quality_unknown">Kualitas — belum dinilai</string>
@@ -98,14 +102,15 @@
     <string name="compare_pick_b">Pilih sampel B</string>
     <string name="compare_sample_a">Sampel A</string>
     <string name="compare_sample_b">Sampel B</string>
-    <string name="compare_run">Periksa visual</string>
+    <string name="compare_run">Periksa visual (edukatif)</string>
     <string name="compare_overlay">Lihat Overlay</string>
+    <string name="compare_edu_result">%1$s</string>
     <string name="compare_make_report">Buat Laporan PDF</string>
     <string name="compare_detail_title">Detail Analisis</string>
     <string name="compare_status_review">Status: Perlu review</string>
     <string name="compare_notes">Catatan observasi</string>
     <string name="compare_inconclusive_label">INCONCLUSIVE</string>
-    <string name="compare_inconclusive">INCONCLUSIVE — syarat skala/kualitas tidak terverifikasi atau mesin eksperimental tidak tersedia</string>
+    <string name="compare_inconclusive">INCONCLUSIVE — pemeriksaan visual edukatif saja; tidak ada pencocokan identitas</string>
     <string name="compare_visual_only">Pemeriksaan visual saja. Skor mesin mentah bukan probabilitas identitas.</string>
     <string name="compare_demo_badge">MODE DEMO</string>
     <string name="compare_empty">Pilih dua sampel untuk dibandingkan secara berdampingan.</string>
@@ -129,6 +134,7 @@
     <string name="register_privacy_title">Akses data biometrik dilindungi</string>
     <string name="register_privacy_body">Data sidik jari disimpan lokal di perangkat. Tidak ada unggahan biometrik default. Cabut persetujuan untuk menghapus data terkait.</string>
     <string name="register_photo_hint">Ambil atau impor foto sidik jari sebelum menyimpan registrasi.</string>
+    <string name="register_need_capture">Ambil foto sampel terlebih dahulu (Capture) sebelum registrasi.</string>
 
     <string name="archive_title">Arsip</string>
     <string name="archive_search">Cari ID atau label</string>
@@ -146,6 +152,8 @@
     <string name="report_preview">Pratinjau</string>
     <string name="report_ai_summarize">Ringkas Pemeriksaan</string>
     <string name="report_limitations">Batasan: prototipe edukasi lokal, bukan AFIS resmi atau alat pembuktian hukum.</string>
+    <string name="report_need_sample">Belum ada sampel lokal. Ambil foto dulu sebelum membuat laporan.</string>
+    <string name="report_title_local">Pemeriksaan lokal (edukatif)</string>
     <string name="report_exported">PDF diekspor</string>
     <string name="report_export_canceled">Ekspor dibatalkan</string>
 
@@ -169,6 +177,7 @@
     <string name="settings_language">Bahasa</string>
     <string name="settings_ai_toggle">Aktifkan Asisten AI (opsional)</string>
     <string name="settings_engine_info">Mesin lokal</string>
+    <string name="settings_engine_body">Capture: CameraX (bukan pemindai biometrik)\nEnhancement: %1$s\nComparison: %2$s (visual edukatif saja)\nTidak ada pencocokan identitas / AFIS / skor kecocokan</string>
     <string name="settings_session_timeout">Timeout sesi sensitif</string>
     <string name="settings_no_secrets">Konfigurasi server tidak ditampilkan di aplikasi.</string>
     <string name="settings_retention_hint">Data terkait dihapus saat persetujuan dicabut.</string>
@@ -179,7 +188,7 @@
     <string name="about_description">ForenPrint adalah prototipe edukasi untuk registrasi dan pemeriksaan citra sidik jari secara lokal. Bukan AFIS resmi, bukan alat pembuktian hukum, dan bukan alat identifikasi publik.</string>
     <string name="about_privacy">Data disimpan lokal di perangkat. Tidak ada unggahan biometrik default. Asisten AI opsional hanya menerima fakta nonidentifying melalui proxy.</string>
     <string name="about_licenses">Lisensi library: AndroidX/Material (Apache 2.0), OkHttp (Apache 2.0), Kotlin Coroutines (Apache 2.0). Lihat README untuk daftar lengkap.</string>
-    <string name="about_engine_status">Mesin lokal: peningkatan tampilan Bitmap/OpenCV-compatible · Perbandingan visual · Adapter biometrik eksperimental tidak aktif secara default</string>
+    <string name="about_engine_status">Mesin lokal: peningkatan tampilan Bitmap · Perbandingan visual edukatif saja · Tanpa adapter biometrik / AFIS</string>
 
     <string name="finger_thumb_r">Ibu jari kanan</string>
     <string name="finger_index_r">Telunjuk kanan</string>

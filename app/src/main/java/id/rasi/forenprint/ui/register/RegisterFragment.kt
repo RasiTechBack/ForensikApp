@@ -41,7 +41,7 @@ class RegisterFragment : Fragment() {
 
     private fun refreshPhotoStatus() {
         viewLifecycleOwner.lifecycleScope.launch {
-            val samples = appContainer().sampleRepository.getAll()
+            val samples = appContainer().sampleRepository.getAll().filter { !it.isSynthetic }
             val recent = samples.take(2)
             binding.txtLinkedCount.text = getString(R.string.register_linked_count, samples.size)
             binding.txtPhotoStatus.text = if (recent.isNotEmpty()) {
@@ -60,10 +60,9 @@ class RegisterFragment : Fragment() {
         }
         viewLifecycleOwner.lifecycleScope.launch {
             val c = appContainer()
-            val samples = c.sampleRepository.getAll()
-            val photo = samples.firstOrNull { !it.isSynthetic } ?: samples.firstOrNull()
+            val photo = c.sampleRepository.getAll().firstOrNull { !it.isSynthetic }
             if (photo == null) {
-                Toast.makeText(requireContext(), R.string.error_save, Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.register_need_capture, Toast.LENGTH_SHORT).show()
                 return@launch
             }
             when (val consent = c.consentRepository.grant("edukasi_pemeriksaan_lokal")) {

@@ -33,19 +33,20 @@ class CompareFragment : Fragment() {
         binding.btnPickA.setOnClickListener { pick(true) }
         binding.btnPickB.setOnClickListener { pick(false) }
         binding.btnRunCompare.setOnClickListener { runCompare() }
-        binding.btnOverlay.setOnClickListener {
-            Toast.makeText(requireContext(), R.string.compare_visual_only, Toast.LENGTH_SHORT).show()
-        }
+        // Overlay simulation removed — educational visual side-by-side only.
+        binding.btnOverlay.visibility = View.GONE
         binding.btnMakeReport.setOnClickListener {
             findNavController().navigate(R.id.reportsFragment)
         }
+        binding.txtDemoBadge.visibility = View.GONE
         binding.txtRowConclusion.setText(R.string.compare_inconclusive_label)
         binding.txtStatusBanner.setText(R.string.compare_status_review)
+        binding.txtRowScale.setText(R.string.compare_scale_unverified)
     }
 
     private fun pick(isA: Boolean) {
         viewLifecycleOwner.lifecycleScope.launch {
-            val samples = appContainer().sampleRepository.getAll()
+            val samples = appContainer().sampleRepository.getAll().filter { !it.isSynthetic }
             if (samples.isEmpty()) {
                 Toast.makeText(requireContext(), R.string.compare_empty, Toast.LENGTH_SHORT).show()
                 return@launch
@@ -71,21 +72,13 @@ class CompareFragment : Fragment() {
                 binding.imgB.setImageBitmap(bmp)
                 binding.btnPickB.text = sample.id
             }
-            val demo = (sampleA?.isSynthetic == true) || (sampleB?.isSynthetic == true)
-            binding.txtDemoBadge.visibility = if (demo) View.VISIBLE else View.GONE
+            binding.txtDemoBadge.visibility = View.GONE
             updateScaleRow()
         }
     }
 
     private fun updateScaleRow() {
-        val a = sampleA
-        val b = sampleB
-        if (a == null || b == null) {
-            binding.txtRowScale.setText(R.string.compare_scale_unverified)
-            return
-        }
-        val calibrated = a.scaleState.name == "CALIBRATED" && b.scaleState.name == "CALIBRATED"
-        binding.txtRowScale.text = if (calibrated) "CALIBRATED" else getString(R.string.compare_scale_unverified)
+        binding.txtRowScale.setText(R.string.compare_scale_unverified)
     }
 
     private fun runCompare() {
@@ -98,41 +91,18 @@ class CompareFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             val bytesA = appContainer().sampleRepository.readOriginal(a) ?: return@launch
             val bytesB = appContainer().sampleRepository.readOriginal(b) ?: return@launch
-            val isDemo = a.isSynthetic || b.isSynthetic
-            val scaleVerified = a.scaleState.name == "CALIBRATED" && b.scaleState.name == "CALIBRATED"
-            when (val result = appContainer().comparisonEngine.compare(bytesA, bytesB, scaleVerified, isDemo)) {
+            when (val result = appContainer().comparisonEngine.compare(bytesA, bytesB, scaleVerified = false, isDemo = false)) {
                 is EngineResult.Ok -> {
-                    // Never claim identity match — keep visual / INCONCLUSIVE.
-                    val state = result.value.state
-                    val label = when (state) {
-                        ComparisonState.VISUAL_ONLY -> "VISUAL_ONLY"
-                        ComparisonState.INCONCLUSIVE,
-                        ComparisonState.EXPERIMENTAL_SCORE -> getString(R.string.compare_inconclusive_label)
-                    }
-                    binding.txtRowConclusion.text = if (state == ComparisonState.VISUAL_ONLY && scaleVerified) {
-                        "VISUAL_ONLY"
-                    } else {
-                        getString(R.string.compare_inconclusive_label)
-                    }
+                    binding.txtRowConclusion.setText(R.string.compare_inconclusive_label)
                     binding.txtStatusBanner.setText(R.string.compare_status_review)
-                    binding.txtCompareResult.text = "$label: ${result.value.notes}"
-                    if (state != ComparisonState.VISUAL_ONLY || !scaleVerified) {
-                        binding.txtCompareResult.append("\n" + getString(R.string.compare_inconclusive))
-                    }
-                    if (isDemo) {
-                        binding.txtCompareResult.append("\n" + getString(R.string.compare_demo_badge))
-                    }
+                    binding.txtCompareResult.text = getString(R.string.compare_edu_result, result.value.notes)
                     appContainer().comparisonRepository.save(
                         sampleAId = a.id,
                         sampleBId = b.id,
-                        state = if (state == ComparisonState.EXPERIMENTAL_SCORE && !scaleVerified) {
-                            ComparisonState.INCONCLUSIVE
-                        } else {
-                            state
-                        },
+                        state = ComparisonState.INCONCLUSIVE,
                         notes = binding.edtNotes.text?.toString(),
                         engineVersion = result.value.engineVersion,
-                        isDemo = isDemo,
+                        isDemo = false,
                         encryptNotes = { appContainer().secureFileStore.encryptField(it) }
                     )
                 }

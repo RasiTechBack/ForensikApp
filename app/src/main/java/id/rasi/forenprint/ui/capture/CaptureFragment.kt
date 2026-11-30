@@ -55,12 +55,22 @@ class CaptureFragment : Fragment() {
         binding.btnSlotB.setOnClickListener { selectSlot("B") }
         binding.btnTake.setOnClickListener { takePhoto() }
         binding.btnImport.setOnClickListener { pickerLauncher.launch(arrayOf("image/*")) }
-        binding.btnFlash.setOnClickListener {
-            Toast.makeText(requireContext(), R.string.capture_flash_stub, Toast.LENGTH_SHORT).show()
-        }
+        // Flash control removed — no simulated auto-flash capability.
+        binding.btnFlash.visibility = View.GONE
         binding.btnRetake.setOnClickListener { clearPending() }
         binding.btnAccept.setOnClickListener { acceptPending() }
+        resetQualityChips()
         ensureCameraPermission()
+    }
+
+    private fun resetQualityChips() {
+        val muted = ContextCompat.getColor(requireContext(), R.color.fp_text_secondary)
+        binding.txtFocusChip.setText(R.string.capture_focus_unevaluated)
+        binding.txtFocusChip.setTextColor(muted)
+        binding.txtLightChip.setText(R.string.capture_light_unevaluated)
+        binding.txtLightChip.setTextColor(muted)
+        binding.txtQuality.setText(R.string.capture_quality_unknown)
+        binding.txtQuality.setTextColor(ContextCompat.getColor(requireContext(), R.color.fp_warning))
     }
 
     private fun selectSlot(slot: String) {
@@ -101,10 +111,8 @@ class CaptureFragment : Fragment() {
                     binding.previewView.visibility = View.VISIBLE
                     binding.imgPreview.visibility = View.GONE
                     binding.txtLiveChip.visibility = View.VISIBLE
-                    binding.txtFocusChip.setText(R.string.capture_focus_ok)
-                    binding.txtFocusChip.setTextColor(ContextCompat.getColor(requireContext(), R.color.fp_success))
-                    binding.txtLightChip.setText(R.string.capture_light_ok)
-                    binding.txtLightChip.setTextColor(ContextCompat.getColor(requireContext(), R.color.fp_success))
+                    // Do not fake Focus/Light OK — only heuristic labels after a captured frame.
+                    resetQualityChips()
                 }
                 is EngineResult.Err -> {
                     binding.txtCaptureStatus.setText(R.string.capture_permission_denied)
@@ -177,8 +185,7 @@ class CaptureFragment : Fragment() {
         binding.imgPreview.visibility = View.GONE
         binding.previewView.visibility = View.VISIBLE
         binding.txtCaptureStatus.setText(R.string.capture_temp_cleared)
-        binding.txtQuality.setText(R.string.capture_quality_unknown)
-        binding.txtQuality.setTextColor(ContextCompat.getColor(requireContext(), R.color.fp_warning))
+        resetQualityChips()
         ensureCameraPermission()
     }
 

@@ -4,11 +4,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.widget.PopupMenu
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import id.rasi.forenprint.R
-import id.rasi.forenprint.data.DemoSeeder
 import id.rasi.forenprint.databinding.FragmentHomeBinding
 import id.rasi.forenprint.util.appContainer
 import kotlinx.coroutines.launch
@@ -29,7 +29,19 @@ class HomeFragment : Fragment() {
         binding.btnArchive.setOnClickListener { findNavController().navigate(R.id.archiveFragment) }
         binding.btnReports.setOnClickListener { findNavController().navigate(R.id.reportsFragment) }
         binding.btnAi.setOnClickListener { findNavController().navigate(R.id.aiAssistantFragment) }
+        binding.btnHomeMenu.setOnClickListener { showOverflow(it) }
         refresh()
+    }
+
+    private fun showOverflow(anchor: View) {
+        PopupMenu(requireContext(), anchor).apply {
+            menuInflater.inflate(R.menu.menu_overflow, menu)
+            setOnMenuItemClickListener { item ->
+                findNavController().navigate(item.itemId)
+                true
+            }
+            show()
+        }
     }
 
     override fun onResume() {
@@ -40,19 +52,19 @@ class HomeFragment : Fragment() {
     private fun refresh() {
         val c = appContainer()
         viewLifecycleOwner.lifecycleScope.launch {
-            runCatching { DemoSeeder.ensureSyntheticSamples(c, requireContext()) }
+            // Remove leftover synthetic/demo fixtures so the app never pretends to hold real forensic data.
+            runCatching { c.sampleRepository.purgeSyntheticSamples() }
             val summary = c.sampleRepository.homeSummary(c.comparisonRepository.count(), c.reportRepository.count())
-            // Bind real Room counts only — never hardcode mockup stats.
             binding.txtSummarySamples.text = summary.samples.toString()
             binding.txtSummaryInspections.text = summary.inspections.toString()
             binding.txtSummaryReports.text = summary.reports.toString()
             binding.txtSummaryComparisons.text = getString(R.string.home_summary_comparisons, summary.comparisons)
             binding.txtEmptyHint.visibility = if (summary.samples == 0) View.VISIBLE else View.GONE
-            // Hide proportion/percentage stats until real data exists (no fake %).
             binding.txtStatsHint.visibility = if (summary.samples == 0) View.VISIBLE else View.GONE
-            binding.txtStatusAi.setText(
-                if (c.settingsRepository.isAiEnabled()) R.string.home_status_ai_on else R.string.home_status_ai_off
-            )
+            val aiOn = c.settingsRepository.isAiEnabled()
+            val aiStatus = if (aiOn) R.string.home_status_ai_on else R.string.home_status_ai_off
+            binding.txtStatusAi.setText(aiStatus)
+            binding.txtAiCardStatus.setText(aiStatus)
         }
     }
 

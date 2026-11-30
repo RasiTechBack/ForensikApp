@@ -15,10 +15,10 @@ android {
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        // Proxy URL only — never embed DeepSeek API keys in the APK.
+        // Proxy URL only — never embed OpenAI/DeepSeek API keys in the APK.
         buildConfigField("String", "AI_PROXY_BASE_URL", "\"\"")
-        buildConfigField("boolean", "AI_FEATURE_COMPILED", "false")
-        buildConfigField("boolean", "AI_ENABLED_DEFAULT", "false")
+        buildConfigField("boolean", "AI_FEATURE_COMPILED", "true")
+        buildConfigField("boolean", "AI_ENABLED_DEFAULT", "true")
     }
 
     buildTypes {

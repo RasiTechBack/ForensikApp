@@ -8,7 +8,6 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import id.rasi.forenprint.R
-import id.rasi.forenprint.data.DemoSeeder
 import id.rasi.forenprint.databinding.FragmentHomeBinding
 import id.rasi.forenprint.util.appContainer
 import kotlinx.coroutines.launch
@@ -23,12 +22,15 @@ class HomeFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        binding.btnCapture.setOnClickListener { findNavController().navigate(R.id.captureFragment) }
-        binding.btnRegister.setOnClickListener { findNavController().navigate(R.id.registerFragment) }
-        binding.btnCompare.setOnClickListener { findNavController().navigate(R.id.compareFragment) }
-        binding.btnArchive.setOnClickListener { findNavController().navigate(R.id.archiveFragment) }
-        binding.btnReports.setOnClickListener { findNavController().navigate(R.id.reportsFragment) }
-        binding.btnAi.setOnClickListener { findNavController().navigate(R.id.aiAssistantFragment) }
+        // Simplified destinations: Home / Camera / Result / History / Database
+        binding.btnCapture.setOnClickListener { findNavController().navigate(R.id.cameraFragment) }
+        binding.btnRegister.setOnClickListener { findNavController().navigate(R.id.resultFragment) }
+        binding.btnCompare.setOnClickListener { findNavController().navigate(R.id.historyFragment) }
+        binding.btnArchive.setOnClickListener { findNavController().navigate(R.id.databaseFragment) }
+        binding.btnReports.setOnClickListener { findNavController().navigate(R.id.resultFragment) }
+        binding.btnAi.setOnClickListener { findNavController().navigate(R.id.databaseFragment) }
+        binding.btnHomeMenu.visibility = View.GONE
+        binding.txtEduBanner.setText(R.string.home_online_banner)
         refresh()
     }
 
@@ -39,20 +41,19 @@ class HomeFragment : Fragment() {
 
     private fun refresh() {
         val c = appContainer()
+        c.settingsRepository.setAiEnabled(true)
         viewLifecycleOwner.lifecycleScope.launch {
-            runCatching { DemoSeeder.ensureSyntheticSamples(c, requireContext()) }
+            runCatching { c.sampleRepository.purgeSyntheticSamples() }
             val summary = c.sampleRepository.homeSummary(c.comparisonRepository.count(), c.reportRepository.count())
-            // Bind real Room counts only — never hardcode mockup stats.
             binding.txtSummarySamples.text = summary.samples.toString()
             binding.txtSummaryInspections.text = summary.inspections.toString()
             binding.txtSummaryReports.text = summary.reports.toString()
             binding.txtSummaryComparisons.text = getString(R.string.home_summary_comparisons, summary.comparisons)
             binding.txtEmptyHint.visibility = if (summary.samples == 0) View.VISIBLE else View.GONE
-            // Hide proportion/percentage stats until real data exists (no fake %).
-            binding.txtStatsHint.visibility = if (summary.samples == 0) View.VISIBLE else View.GONE
-            binding.txtStatusAi.setText(
-                if (c.settingsRepository.isAiEnabled()) R.string.home_status_ai_on else R.string.home_status_ai_off
-            )
+            binding.txtStatsHint.visibility = View.GONE
+            binding.txtStatusAi.setText(R.string.home_status_ai_on)
+            binding.txtAiCardStatus.setText(R.string.home_status_ai_on)
+            binding.txtStatusLocal.setText(R.string.home_online_banner)
         }
     }
 

@@ -7,6 +7,7 @@ import id.rasi.forenprint.data.repo.ArchiveRepository
 import id.rasi.forenprint.data.repo.AuditRepository
 import id.rasi.forenprint.data.repo.ComparisonRepository
 import id.rasi.forenprint.data.repo.ConsentRepositoryImpl
+import id.rasi.forenprint.data.repo.OpenAiAnalyzeRepository
 import id.rasi.forenprint.data.repo.ReportRepository
 import id.rasi.forenprint.data.repo.SampleRepository
 import id.rasi.forenprint.data.repo.SettingsRepository
@@ -34,4 +35,5 @@ class AppContainer(context: Context) {
     val comparisonEngine = VisualComparisonEngine()
     val reportExporter = PdfReportExporter(appContext, secureFileStore)
     val aiSummaryRepository = AiSummaryRepositoryImpl(settingsRepository)
+    val openAiAnalyzeRepository = OpenAiAnalyzeRepository(settingsRepository)
 }

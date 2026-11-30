@@ -58,6 +58,7 @@ sealed class EngineError(message: String) : Exception(message) {
     class ProcessingFailed(message: String) : EngineError(message)
     class ConsentRequired(message: String) : EngineError(message)
     class Rejected(message: String) : EngineError(message)
+    class Network(message: String) : EngineError(message)
 }
 
 sealed class EngineResult<out T> {

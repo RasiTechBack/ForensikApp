@@ -36,6 +36,7 @@ interface SampleDao {
     @Query("SELECT COUNT(*) FROM samples WHERE processedRef IS NOT NULL") suspend fun countProcessed(): Int
     @Query("DELETE FROM samples WHERE id = :id") suspend fun delete(id: String)
     @Query("DELETE FROM samples WHERE subjectId = :subjectId") suspend fun deleteBySubject(subjectId: String)
+    @Query("SELECT * FROM samples WHERE isSynthetic = 1") suspend fun getSynthetic(): List<SampleEntity>
     @Update suspend fun update(entity: SampleEntity)
 }
 

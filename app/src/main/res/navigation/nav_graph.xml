@@ -4,14 +4,24 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/homeFragment">
 
-    <fragment android:id="@+id/homeFragment" android:name="id.rasi.forenprint.ui.home.HomeFragment" android:label="@string/nav_home" />
-    <fragment android:id="@+id/captureFragment" android:name="id.rasi.forenprint.ui.capture.CaptureFragment" android:label="@string/nav_capture" />
-    <fragment android:id="@+id/archiveFragment" android:name="id.rasi.forenprint.ui.archive.ArchiveFragment" android:label="@string/nav_archive" />
-    <fragment android:id="@+id/reportsFragment" android:name="id.rasi.forenprint.ui.report.ReportsFragment" android:label="@string/nav_reports" />
-    <fragment android:id="@+id/compareFragment" android:name="id.rasi.forenprint.ui.compare.CompareFragment" android:label="@string/nav_compare" />
-    <fragment android:id="@+id/registerFragment" android:name="id.rasi.forenprint.ui.register.RegisterFragment" android:label="@string/nav_register" />
-    <fragment android:id="@+id/inspectFragment" android:name="id.rasi.forenprint.ui.inspect.InspectFragment" android:label="@string/nav_inspect" />
-    <fragment android:id="@+id/aiAssistantFragment" android:name="id.rasi.forenprint.ui.ai.AiAssistantFragment" android:label="@string/nav_ai" />
-    <fragment android:id="@+id/settingsFragment" android:name="id.rasi.forenprint.ui.settings.SettingsFragment" android:label="@string/nav_settings" />
-    <fragment android:id="@+id/aboutFragment" android:name="id.rasi.forenprint.ui.about.AboutFragment" android:label="@string/nav_about" />
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="id.rasi.forenprint.ui.home.HomeFragment"
+        android:label="@string/nav_home" />
+    <fragment
+        android:id="@+id/cameraFragment"
+        android:name="id.rasi.forenprint.ui.camera.CameraScanFragment"
+        android:label="@string/nav_camera" />
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="id.rasi.forenprint.ui.result.ResultFragment"
+        android:label="@string/nav_result" />
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="id.rasi.forenprint.ui.history.HistoryFragment"
+        android:label="@string/nav_history" />
+    <fragment
+        android:id="@+id/databaseFragment"
+        android:name="id.rasi.forenprint.ui.database.DatabaseFragment"
+        android:label="@string/nav_database" />
 </navigation>

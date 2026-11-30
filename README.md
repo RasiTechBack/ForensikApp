@@ -1,89 +1,59 @@
-# ForenPrint — Registrasi & Analisis Sidik Jari
+# ForenPrint — Analisis Sidik Jari (Online AI)
 
-Prototipe Android native (Kotlin) untuk registrasi dan pemeriksaan citra sidik jari secara **lokal**. Edukasi / pemeriksaan dengan sampel sintetis atau sampel berizin — **bukan** AFIS resmi, **bukan** alat pembuktian hukum, **bukan** alat identifikasi publik.
+Aplikasi Android native (Kotlin) untuk analisis sidik jari **online** via OpenAI Vision (proxy server). Bukan AFIS resmi, bukan alat bukti hukum.
 
 **Dibuat oleh Rasi ❤️**
 
+## Menu
+
+**Home · Kamera · Hasil · History · Database**
+
+## Alur
+
+1. **Kamera** — ambil dari kamera atau galeri → analisis AI otomatis.
+2. **Hasil** — ringkasan, pemetaan titik edukatif, vektor SVG hitam-putih; cocokkan ke DB lokal.
+3. Jika **ada** di database → data orang langsung tampil.
+4. Jika **tidak ada** → opsi Save + isi detail orang (label/catatan lokal).
+5. **History** — buka ulang hasil; **Compare** hingga 5 sampel (add/remove) via AI.
+6. **Database** — daftar entri lokal tersimpan.
+
 ## Stack
 
-- Kotlin, AndroidX, XML/ViewBinding, Material (light)
-- CameraX, Room, Coroutines/Flow, PdfDocument, Android Keystore
-- Gradle Kotlin DSL, JDK 17, minSdk 24, compile/targetSdk 34
-- Backend opsional: Node.js LTS + TypeScript (proxy DeepSeek)
+- Kotlin, AndroidX, ViewBinding, Material light (`#233B56`)
+- CameraX, Room, Coroutines/Flow, OkHttp
+- Backend: Node.js + Express + OpenAI (`gpt-4o-mini` vision)
+- JDK 17, minSdk 24, targetSdk 34 — package `id.rasi.forenprint`
 
-Package: `id.rasi.forenprint`
-
-## Cara menjalankan aplikasi
-
-### Prasyarat
-
-- Android Studio Hedgehog+ atau SDK command-line
-- JDK 17+
-- Android SDK Platform 34 + Build-Tools 34
+## Build APK
 
 ```bash
-# sesuaikan sdk.dir
 echo "sdk.dir=$ANDROID_HOME" > local.properties
 ./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest
 ```
 
-Install APK debug ke perangkat/emulator, lalu buka ForenPrint.
+APK: `app/build/outputs/apk/debug/app-debug.apk`
 
-### Alur singkat
-
-1. **Beranda** — ringkasan dari database nyata (0 saat baru).
-2. **Ambil Foto** — CameraX atau impor Photo Picker; konfirmasi sebelum simpan.
-3. **Pemeriksaan** — tab Asli / Bersih / Hitam Putih / Detail; proses lokal.
-4. **Registrasi** — ID internal, label opsional, posisi jari, consent.
-5. **Arsip / Bandingkan / Laporan** — lokal; PDF via share sheet.
-6. **Asisten AI** — off default; hanya fakta nonidentifying ke proxy.
-
-## Backend DeepSeek (opsional)
+## Backend OpenAI (wajib untuk AI)
 
 ```bash
 cd backend
-cp .env.example .env   # isi DEEPSEEK_API_KEY hanya di server (.env di-gitignore)
-npm install
-npm test
+cp .env.example .env   # isi OPENAI_API_KEY saja di sini
+npm install && npm test
 npm run build && npm start
 ```
 
-- Secret **hanya** di `backend/.env` / secret manager — **tidak** di APK, assets, Gradle, atau Git.
-- Build **debug** mengarah ke proxy lokal `http://10.0.2.2:8080` (emulator) dan mengaktifkan Asisten AI tanpa field API key di UI.
-- Client memanggil proxy aplikasi (`/v1/summary`), bukan endpoint provider di UI.
-- Tanpa key / AI off → fallback template lokal.
-
-Lihat `backend/.env.example` dan `config` di kit aset untuk placeholder.
-
-## Dependensi & lisensi (utama)
-
-| Komponen | Lisensi |
-|---|---|
-| AndroidX / Material / CameraX / Room / Navigation | Apache 2.0 |
-| Kotlin / Coroutines | Apache 2.0 |
-| OkHttp | Apache 2.0 |
-| Express / Helmet / Zod (backend) | MIT |
-| Enhancement | Bitmap pipeline setara operasi OpenCV terdokumentasi (tanpa binary proprietary) |
+- Key **hanya** di `backend/.env` (gitignored) — **tidak** di APK / Git / UI.
+- Debug APK → `http://10.0.2.2:8080` (emulator → host).
+- Endpoint: `GET /health`, `POST /v1/analyze`, `POST /v1/compare-ai`, `POST /v1/summary`.
+- **Rotate key** jika pernah dipaste di chat/ticket.
 
 ## Keamanan & batasan
 
-- File sampel di internal storage, dienkripsi AEAD (Keystore).
-- Backup otomatis dinonaktifkan; permission minimal.
-- AI tidak menerima gambar, template, minutiae, hash, identitas, EXIF.
-- Perbandingan default visual / INCONCLUSIVE; adapter SourceAFIS = stub eksperimental.
-- Contactless SDK khusus **tidak** dibundle (adapter unavailable).
-- Detail fitur: [docs/FEATURES.md](docs/FEATURES.md)
+- Cleartext hanya diizinkan ke loopback emulator (`10.0.2.2`); produksi harus HTTPS.
+- File sampel di internal storage (AEAD/Keystore).
+- Matching lokal = overlap tag edukatif, bukan identifikasi forensik.
+- Detail: [docs/FEATURES.md](docs/FEATURES.md)
 
-## Aset & brief
+## Lisensi utama
 
-Brief dan aset desain berasal dari `ForenPrint_Prompt_Kit` (logo, ikon, ilustrasi, token warna). Ikuti prompt master; angka di mockup konsep bukan hasil nyata.
-
-## Tes
-
-```bash
-./gradlew :app:testDebugUnitTest
-cd backend && npm test
-```
-
-Laporkan hasil aktual environment Anda. Instrumented test memerlukan perangkat/emulator.
+AndroidX / Material / CameraX / Room / Navigation / OkHttp / Kotlin — Apache 2.0 · Express / Zod — MIT

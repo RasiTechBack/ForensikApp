@@ -1,8 +1,6 @@
 package id.rasi.forenprint.ui
 
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -31,31 +29,20 @@ class MainActivity : AppCompatActivity() {
         val navController = navHost.navController
         val topLevel = setOf(
             R.id.homeFragment,
-            R.id.captureFragment,
-            R.id.archiveFragment,
-            R.id.reportsFragment
+            R.id.cameraFragment,
+            R.id.resultFragment,
+            R.id.historyFragment,
+            R.id.databaseFragment
         )
         val appBarConfig = AppBarConfiguration(topLevel)
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfig)
         binding.bottomNav.setupWithNavController(navController)
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            // Home has its own navy hero; hide the activity toolbar there.
             val hideToolbar = destination.id == R.id.homeFragment
             binding.toolbar.visibility = if (hideToolbar) View.GONE else View.VISIBLE
             supportActionBar?.subtitle = null
         }
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.menu_overflow, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        val navHost = supportFragmentManager.findFragmentById(R.id.navHost) as NavHostFragment
-        return NavigationUI.onNavDestinationSelected(item, navHost.navController) ||
-            super.onOptionsItemSelected(item)
     }
 
     override fun onSupportNavigateUp(): Boolean {

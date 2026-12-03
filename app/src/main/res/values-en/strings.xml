@@ -210,6 +210,11 @@
     <string name="camera_analyze">AI Analyze</string>
     <string name="camera_pick_gallery">Pick Gallery</string>
     <string name="camera_use_camera">Take Photo</string>
+    <string name="camera_macro_hint">Close-up/macro mode on. Bring the finger near the lens; tap preview to refocus.</string>
+    <string name="camera_macro_focusing">Close focusing… tap preview if still blurry</string>
+    <string name="camera_torch_on">Turn torch on (helps ridge focus)</string>
+    <string name="camera_torch_off">Turn torch off</string>
+    <string name="camera_torch_unsupported">Torch not available on this device</string>
     <string name="camera_analyzing">Analyzing with AI…</string>
     <string name="camera_need_photo">Capture or pick a photo first</string>
     <string name="result_title">Analysis Result</string>

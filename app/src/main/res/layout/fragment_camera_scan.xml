@@ -41,6 +41,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingTop="8dp"
+        android:text="@string/camera_macro_hint"
         android:textColor="@color/fp_text_secondary"
         android:textSize="13sp" />
 
@@ -68,6 +69,14 @@
             android:layout_weight="1"
             android:text="@string/camera_use_camera" />
     </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnTorch"
+        style="@style/Widget.ForenPrint.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/camera_torch_on" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAnalyze"

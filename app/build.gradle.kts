@@ -32,8 +32,11 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            // Emulator loopback to host machine running backend/
-            buildConfigField("String", "AI_PROXY_BASE_URL", "\"http://10.0.2.2:8080\"")
+            // Public HTTPS tunnel to backend OpenAI proxy (key stays server-side only).
+            // Emulator can also use this; override locally with -PAI_PROXY_BASE_URL=...
+            val proxyUrl = (project.findProperty("AI_PROXY_BASE_URL") as String?)
+                ?: "https://57b6615bb4a503.app.lhr.life"
+            buildConfigField("String", "AI_PROXY_BASE_URL", "\"$proxyUrl\"")
             buildConfigField("boolean", "AI_FEATURE_COMPILED", "true")
             buildConfigField("boolean", "AI_ENABLED_DEFAULT", "true")
         }

@@ -160,7 +160,7 @@ class OpenAiAnalyzeRepository(
         observations = emptyList(),
         minutiaeHints = emptyList(),
         limitations = listOf("Butuh koneksi ke proxy AI", "Bukan AFIS resmi"),
-        suggestions = listOf("Pastikan backend berjalan di host:8080"),
+        suggestions = listOf("Pastikan proxy AI HTTPS terjangkau dari HP (bukan 10.0.2.2)"),
         featureTags = emptyList(),
         vectorSvg = null,
         matchHints = emptyList(),

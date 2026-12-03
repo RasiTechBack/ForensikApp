@@ -247,6 +247,6 @@
     <string name="history_compare_full">Maksimal 5 sampel</string>
     <string name="database_title">Database</string>
     <string name="database_empty">Database kosong. Scan lalu simpan.</string>
-    <string name="home_online_banner">Mode online AI (OpenAI via proxy). Bukan AFIS resmi.</string>
+    <string name="home_online_banner">Mode online AI (OpenAI via proxy HTTPS). Key hanya di server — bukan di APK. Bukan AFIS resmi.</string>
     <string name="home_cta_scan">Scan sekarang</string>
 </resources>

@@ -55,26 +55,32 @@ class AuditRepository(private val auditDao: AuditDao) {
 class SettingsRepository(context: Context) {
     private val prefs: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
 
-    /** Seed proxy URL / AI toggle from BuildConfig once — never stores API keys. */
+    /**
+     * Seed proxy URL / AI toggle from BuildConfig — never stores API keys.
+     * Debug builds always refresh away from emulator-only loopback (10.0.2.2)
+     * so physical devices use the compiled HTTPS proxy URL.
+     */
     fun applyBuildDefaultsIfNeeded() {
-        if (!prefs.contains(KEY_SEEDED)) {
-            val proxy = id.rasi.forenprint.BuildConfig.AI_PROXY_BASE_URL
-            if (proxy.isNotBlank() && proxyBaseUrl().isBlank()) {
-                setProxyBaseUrl(proxy)
-            }
-            if (!prefs.contains(KEY_AI)) {
-                setAiEnabled(id.rasi.forenprint.BuildConfig.AI_ENABLED_DEFAULT)
-            }
-            prefs.edit().putBoolean(KEY_SEEDED, true).apply()
-        } else if (proxyBaseUrl().isBlank()) {
-            val proxy = id.rasi.forenprint.BuildConfig.AI_PROXY_BASE_URL
-            if (proxy.isNotBlank()) setProxyBaseUrl(proxy)
+        val proxy = id.rasi.forenprint.BuildConfig.AI_PROXY_BASE_URL
+        val stored = prefs.getString(KEY_PROXY, "") ?: ""
+        val staleLoopback = stored.contains("10.0.2.2") || stored.contains("127.0.0.1")
+        if (proxy.isNotBlank() && (stored.isBlank() || staleLoopback)) {
+            setProxyBaseUrl(proxy)
         }
+        if (!prefs.contains(KEY_AI)) {
+            setAiEnabled(id.rasi.forenprint.BuildConfig.AI_ENABLED_DEFAULT)
+        }
+        prefs.edit().putBoolean(KEY_SEEDED, true).apply()
     }
 
     fun isAiEnabled(): Boolean = prefs.getBoolean(KEY_AI, id.rasi.forenprint.BuildConfig.AI_ENABLED_DEFAULT)
     fun setAiEnabled(enabled: Boolean) = prefs.edit().putBoolean(KEY_AI, enabled).apply()
     fun proxyBaseUrl(): String {
+        // Debug: prefer BuildConfig so phone APK tracks the current public proxy tunnel.
+        if (id.rasi.forenprint.BuildConfig.DEBUG) {
+            val builtIn = id.rasi.forenprint.BuildConfig.AI_PROXY_BASE_URL
+            if (builtIn.isNotBlank()) return builtIn
+        }
         val stored = prefs.getString(KEY_PROXY, "") ?: ""
         return stored.ifBlank { id.rasi.forenprint.BuildConfig.AI_PROXY_BASE_URL }
     }
@@ -82,7 +88,7 @@ class SettingsRepository(context: Context) {
     companion object {
         private const val KEY_AI = "ai_enabled"
         private const val KEY_PROXY = "ai_proxy_base_url_dev_only"
-        private const val KEY_SEEDED = "ai_defaults_seeded_v1"
+        private const val KEY_SEEDED = "ai_defaults_seeded_v2"
     }
 }
 

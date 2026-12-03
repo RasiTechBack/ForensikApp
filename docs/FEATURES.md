@@ -30,4 +30,6 @@ cp .env.example .env   # isi OPENAI_API_KEY
 npm install && npm run build && npm start
 ```
 
-Debug APK memakai `http://10.0.2.2:8080`.
+Debug APK memakai URL proxy HTTPS publik (tunnel ke `backend/` di port 8080).
+Key OpenAI **tidak** masuk APK — hanya `backend/.env`.
+HP fisik tidak bisa memakai `10.0.2.2` (itu loopback emulator saja).

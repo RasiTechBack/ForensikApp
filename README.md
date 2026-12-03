@@ -43,13 +43,13 @@ npm run build && npm start
 ```
 
 - Key **hanya** di `backend/.env` (gitignored) — **tidak** di APK / Git / UI.
-- Debug APK → `http://10.0.2.2:8080` (emulator → host).
+- Debug APK memakai proxy **HTTPS** publik (tunnel ke backend). `10.0.2.2` hanya untuk emulator, tidak untuk HP fisik.
 - Endpoint: `GET /health`, `POST /v1/analyze`, `POST /v1/compare-ai`, `POST /v1/summary`.
 - **Rotate key** jika pernah dipaste di chat/ticket.
 
 ## Keamanan & batasan
 
-- Cleartext hanya diizinkan ke loopback emulator (`10.0.2.2`); produksi harus HTTPS.
+- Produksi harus HTTPS; key tidak pernah di APK.
 - File sampel di internal storage (AEAD/Keystore).
 - Matching lokal = overlap tag edukatif, bukan identifikasi forensik.
 - Detail: [docs/FEATURES.md](docs/FEATURES.md)

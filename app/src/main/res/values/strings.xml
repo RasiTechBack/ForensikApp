@@ -224,6 +224,11 @@
     <string name="camera_use_camera">Ambil Kamera</string>
     <string name="camera_analyzing">Menganalisis dengan AI…</string>
     <string name="camera_need_photo">Ambil atau pilih foto dulu</string>
+    <string name="camera_macro_hint">Mode macro/dekat aktif. Dekatkan jari ke lensa, ketuk layar untuk fokus ulang.</string>
+    <string name="camera_macro_focusing">Fokus dekat… ketuk preview jika masih blur</string>
+    <string name="camera_torch_on">Nyalakan senter (bantu fokus ridge)</string>
+    <string name="camera_torch_off">Matikan senter</string>
+    <string name="camera_torch_unsupported">Senter tidak tersedia di perangkat ini</string>
     <string name="result_title">Hasil Analisis</string>
     <string name="result_no_data">Belum ada hasil. Scan dari Kamera dulu.</string>
     <string name="result_match_found">Ditemukan di database lokal</string>

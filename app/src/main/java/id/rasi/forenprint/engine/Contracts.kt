@@ -19,6 +19,17 @@ interface CaptureProvider {
         surfaceProvider: androidx.camera.core.Preview.SurfaceProvider
     ): EngineResult<ImageCapture>
 
+    /** Enable close-up / macro AF + mild zoom for fingerprint distance. */
+    fun enableMacroCloseUp(meteringPointFactory: androidx.camera.core.MeteringPointFactory) {}
+
+    /** Tap-to-focus at normalized preview coordinates (0..1). */
+    fun focusAt(meteringPointFactory: androidx.camera.core.MeteringPointFactory, x: Float, y: Float) {}
+
+    fun focusCenter(meteringPointFactory: androidx.camera.core.MeteringPointFactory) {}
+
+    /** Torch for ridge lighting; returns false if unsupported. */
+    fun setTorch(enabled: Boolean): Boolean = false
+
     suspend fun takePicture(imageCapture: ImageCapture, outputFile: File): EngineResult<File>
     fun unbind()
 }

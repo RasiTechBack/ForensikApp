@@ -1,11 +1,13 @@
 package id.rasi.forenprint.ui.camera
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
@@ -21,6 +23,9 @@ import id.rasi.forenprint.data.model.FingerPosition
 import id.rasi.forenprint.data.model.QualityState
 import id.rasi.forenprint.databinding.FragmentCameraScanBinding
 import id.rasi.forenprint.util.appContainer
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -29,6 +34,8 @@ class CameraScanFragment : Fragment() {
     private val binding get() = _binding!!
     private var imageCapture: androidx.camera.core.ImageCapture? = null
     private var pendingBytes: ByteArray? = null
+    private var refocusJob: Job? = null
+    private var torchOn = false
 
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) startCamera() else binding.txtStatus.setText(R.string.capture_permission_denied)
@@ -51,6 +58,7 @@ class CameraScanFragment : Fragment() {
         binding.btnGallery.setOnClickListener { pickerLauncher.launch(arrayOf("image/*")) }
         binding.btnShoot.setOnClickListener { takePhoto() }
         binding.btnAnalyze.setOnClickListener { analyze() }
+        binding.btnTorch.setOnClickListener { toggleTorch() }
         ensureCameraPermission()
     }
 
@@ -62,10 +70,12 @@ class CameraScanFragment : Fragment() {
         }
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private fun startCamera() {
         viewLifecycleOwner.lifecycleScope.launch {
+            val captureProvider = appContainer().captureProvider
             when (
-                val result = appContainer().captureProvider.bindPreview(
+                val result = captureProvider.bindPreview(
                     requireContext(),
                     viewLifecycleOwner,
                     binding.previewView.surfaceProvider
@@ -75,16 +85,63 @@ class CameraScanFragment : Fragment() {
                     imageCapture = result.value
                     binding.previewView.visibility = View.VISIBLE
                     binding.imgPreview.visibility = View.GONE
+                    // Macro / close-up AF + mild zoom for fingerprint distance
+                    captureProvider.enableMacroCloseUp(binding.previewView.meteringPointFactory)
+                    binding.txtStatus.setText(R.string.camera_macro_hint)
+                    binding.previewView.setOnTouchListener { _, event ->
+                        if (event.action == MotionEvent.ACTION_UP) {
+                            val w = binding.previewView.width.coerceAtLeast(1)
+                            val h = binding.previewView.height.coerceAtLeast(1)
+                            val x = event.x / w
+                            val y = event.y / h
+                            captureProvider.focusAt(binding.previewView.meteringPointFactory, x, y)
+                            binding.txtStatus.setText(R.string.camera_macro_focusing)
+                            true
+                        } else {
+                            true
+                        }
+                    }
+                    startPeriodicRefocus()
                 }
                 is EngineResult.Err -> binding.txtStatus.setText(R.string.capture_permission_denied)
             }
         }
     }
 
+    private fun startPeriodicRefocus() {
+        refocusJob?.cancel()
+        refocusJob = viewLifecycleOwner.lifecycleScope.launch {
+            val captureProvider = appContainer().captureProvider
+            while (isActive) {
+                delay(2500)
+                if (binding.previewView.visibility == View.VISIBLE && pendingBytes == null) {
+                    captureProvider.focusCenter(binding.previewView.meteringPointFactory)
+                }
+            }
+        }
+    }
+
+    private fun toggleTorch() {
+        torchOn = !torchOn
+        val ok = appContainer().captureProvider.setTorch(torchOn)
+        if (!ok) {
+            torchOn = false
+            Toast.makeText(requireContext(), R.string.camera_torch_unsupported, Toast.LENGTH_SHORT).show()
+            return
+        }
+        binding.btnTorch.setText(if (torchOn) R.string.camera_torch_off else R.string.camera_torch_on)
+        // Torch change can shift AF — refocus center for near finger.
+        appContainer().captureProvider.focusCenter(binding.previewView.meteringPointFactory)
+    }
+
     private fun takePhoto() {
         val capture = imageCapture ?: return
         val temp = File(requireContext().cacheDir, "scan_${System.currentTimeMillis()}.jpg")
+        binding.txtStatus.setText(R.string.camera_macro_focusing)
         viewLifecycleOwner.lifecycleScope.launch {
+            // One more center AF pass right before shutter
+            appContainer().captureProvider.focusCenter(binding.previewView.meteringPointFactory)
+            delay(350)
             when (val result = appContainer().captureProvider.takePicture(capture, temp)) {
                 is EngineResult.Ok -> showPreview(result.value.readBytes())
                 is EngineResult.Err -> Toast.makeText(requireContext(), R.string.error_generic, Toast.LENGTH_SHORT).show()
@@ -94,11 +151,14 @@ class CameraScanFragment : Fragment() {
 
     private fun showPreview(bytes: ByteArray) {
         pendingBytes = bytes
+        refocusJob?.cancel()
+        runCatching { appContainer().captureProvider.setTorch(false) }
+        torchOn = false
+        binding.btnTorch.setText(R.string.camera_torch_on)
         binding.imgPreview.setImageBitmap(BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
         binding.imgPreview.visibility = View.VISIBLE
         binding.previewView.visibility = View.GONE
         binding.txtStatus.setText(R.string.capture_status_ready)
-        // Langsung analisis AI setelah kamera/galeri
         analyze()
     }
 
@@ -113,7 +173,6 @@ class CameraScanFragment : Fragment() {
         binding.txtStatus.setText(R.string.camera_analyzing)
         viewLifecycleOwner.lifecycleScope.launch {
             val c = appContainer()
-            // Always force AI path online for this product mode
             c.settingsRepository.setAiEnabled(true)
             val enhance = c.enhancementEngine.enhance(bytes)
             val bw = (enhance as? EngineResult.Ok)?.value?.bwPng
@@ -140,7 +199,6 @@ class CameraScanFragment : Fragment() {
             AnalyzeSession.lastBwPng = bw
             AnalyzeSession.lastSampleId = match?.sampleId
 
-            // Auto-save scan into history (without person until user confirms if new)
             val saved = c.sampleRepository.saveWithAi(
                 bytes = bytes,
                 fingerPosition = FingerPosition.UNKNOWN,
@@ -168,6 +226,7 @@ class CameraScanFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        refocusJob?.cancel()
         appContainer().captureProvider.unbind()
         super.onDestroyView()
         _binding = null
